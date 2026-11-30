@@ -3,17 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Maria & Miraxh — 01 Maggio 2027</title>
-  
-  <!-- Favicon -->
+  <title>Maria &amp; Miraxh — 01 Maggio 2027</title>
+
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌿</text></svg>">
 
-  <!-- Google Fonts: Fraunces & Poppins -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400;1,9..144,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Tailwind CSS CDN -->
+  <!-- Tailwind CSS CDN + Config (must stay inline) -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -56,39 +55,13 @@
     }
   </script>
 
-  <style>
-    /* Local MoonTime font definition */
-    @font-face {
-      font-family: 'MoonTime';
-      src: url('fonts/MoonTime-Regular.otf') format('opentype');
-      font-weight: normal;
-      font-style: normal;
-      font-display: swap;
-    }
-
-    .font-moontime {
-      font-family: 'MoonTime', cursive !important;
-    }
-
-    /* Solid color without gradient */
-    .hero-bg {
-      background-color: #445332;
-    }
-
-    .glass-card {
-      background: rgba(255, 255, 255, 0.05);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-    }
-  </style>
+  <!-- Custom styles -->
+  <link rel="stylesheet" href="styles.css">
 </head>
 
 <body class="bg-[#F9F8F4] text-gray-800 font-sans antialiased selection:bg-gold selection:text-[#445332]">
 
-  <!-- ==============================================
-       NAVBAR / HEADER
-       ============================================== -->
+  <!-- Navbar -->
   <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-[#445332]/95 backdrop-blur-md border-b border-white/10 text-ivory py-4 px-6">
     <div class="max-w-6xl mx-auto flex items-center justify-between">
       <a href="#hero" class="flex items-center space-x-2 text-white hover:text-gold transition">
@@ -112,23 +85,16 @@
     </div>
   </header>
 
-  <!-- ==============================================
-       HERO SECTION
-       ============================================== -->
+  <!-- Hero -->
   <section id="hero" class="hero-bg min-h-screen flex flex-col justify-between text-white pt-20 sm:pt-24 md:pt-28 pb-8 md:pb-12 px-6 sm:px-10 lg:px-16 relative overflow-hidden">
-
-    <!-- Main content grid: left identity / right programme -->
     <div class="max-w-6xl w-full mx-auto flex-1 flex items-center py-4 md:py-8">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-0 md:gap-16 lg:gap-20 w-full items-start md:items-center">
 
-        <!-- ── LEFT: Identity block (Full Viewport on Mobile) ── -->
+        <!-- Left: Identity -->
         <div class="md:col-span-7 min-h-[calc(100dvh-5rem)] md:min-h-0 flex flex-col justify-between md:justify-center text-center md:text-left pt-4 pb-4 md:py-0">
-
-          <!-- Spacer for visual vertical centering on mobile -->
           <div class="hidden md:block"></div>
 
           <div class="space-y-5 sm:space-y-6 my-auto">
-            <!-- Monogram (small) -->
             <div class="flex items-center justify-center md:justify-start space-x-2.5 text-white/80">
               <span class="font-serif text-2xl sm:text-3xl font-light leading-none select-none">M</span>
               <svg class="w-4 h-6 sm:w-5 sm:h-8 text-white/80 stroke-current" viewBox="0 0 24 34" fill="none" stroke-width="1.8">
@@ -138,27 +104,22 @@
               <span class="font-serif text-2xl sm:text-3xl font-light leading-none select-none">M</span>
             </div>
 
-            <!-- H1: Couple names (MoonTime, big) -->
             <h1 class="font-moontime text-6xl sm:text-7xl md:text-8xl lg:text-9xl text-white tracking-wide leading-tight">
               Maria e Miraxh
             </h1>
 
-            <!-- Subtitle -->
             <p class="font-serif text-lg sm:text-xl md:text-2xl text-white/85 font-light leading-relaxed max-w-md mx-auto md:mx-0">
               Siamo felici di invitarvi al nostro matrimonio
             </p>
 
-            <!-- Divider -->
             <div class="w-12 h-px bg-white/35 mx-auto md:mx-0"></div>
 
-            <!-- General info: date / day / time -->
             <div class="space-y-1 text-center md:text-left">
               <p class="font-serif text-2xl sm:text-3xl text-white font-light tracking-tight">01 Maggio 2027</p>
               <p class="font-serif text-base sm:text-lg text-white/70 font-light tracking-widest">Sabato &nbsp;·&nbsp; Ore 11:15</p>
             </div>
           </div>
 
-          <!-- Mobile-only indicator to scroll to Programme -->
           <div class="md:hidden text-center pt-6 pb-2">
             <a href="#hero-programme" class="inline-flex flex-col items-center text-white/50 hover:text-white/80 transition group space-y-1">
               <span class="text-[15px] tracking-widest font-light">Programma</span>
@@ -167,14 +128,12 @@
               </svg>
             </a>
           </div>
-
         </div>
 
-        <!-- ── RIGHT: Programme panel (Immediately below viewport on Mobile) ── -->
+        <!-- Right: Programme -->
         <div id="hero-programme" class="md:col-span-5 min-h-[calc(100dvh-5rem)] md:min-h-0 flex flex-col justify-between md:justify-center items-center md:items-start text-center md:text-left border-t border-white/20 md:border-t-0 md:border-l md:border-white/20 pt-16 pb-8 md:py-0 md:pl-10 lg:pl-14">
-
           <div class="w-full space-y-8 my-auto">
-            <!-- 11:15 — Cerimonia -->
+
             <div class="w-full space-y-1">
               <span class="font-serif text-5xl sm:text-6xl text-white font-light tracking-tight leading-none block">11:15</span>
               <p class="font-serif text-lg sm:text-xl text-white/95 font-normal mt-2">Celebrazione del matrimonio</p>
@@ -187,7 +146,6 @@
               </a>
             </div>
 
-            <!-- 13:00 — Inizio ricevimento -->
             <div class="w-full space-y-1">
               <span class="font-serif text-5xl sm:text-6xl text-white font-light tracking-tight leading-none block">13:00</span>
               <p class="font-serif text-lg sm:text-xl text-white/95 font-normal mt-2">Inizio ricevimento</p>
@@ -199,9 +157,9 @@
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
               </a>
             </div>
+
           </div>
 
-          <!-- Mobile-only indicator to scroll to Alloggi -->
           <div class="md:hidden text-center pt-8 pb-2">
             <a href="#alloggi" class="inline-flex flex-col items-center text-white/50 hover:text-white/80 transition group space-y-1">
               <span class="text-[15px] tracking-widest font-light">Alloggi</span>
@@ -210,13 +168,11 @@
               </svg>
             </a>
           </div>
-
         </div>
 
       </div>
     </div>
 
-    <!-- Desktop Scroll indicator -->
     <div class="hidden md:block text-center relative z-10 pb-4 pt-2">
       <a href="#alloggi" class="inline-flex flex-col items-center text-white/50 hover:text-white/80 transition group space-y-1.5">
         <span class="text-[15px] tracking-widest font-light">Scopri di più</span>
@@ -225,26 +181,20 @@
         </svg>
       </a>
     </div>
-
   </section>
 
-
-  <!-- ==============================================
-       SEZIONE 2: ALLOGGI & OSPITALITÀ
-       ============================================== -->
+  <!-- Alloggi -->
   <section id="alloggi" class="py-24 px-4 bg-white border-b border-[#445332]/10">
     <div class="max-w-6xl mx-auto">
-      
-      <!-- Section Header with MoonTime accent -->
+
       <div class="text-center mb-14">
-        <span class="font-moontime text-3xl sm:text-4xl text-[#445332] block mb-1">ospitalità & accoglienza</span>
+        <span class="font-moontime text-3xl sm:text-4xl text-[#445332] block mb-1">ospitalità &amp; accoglienza</span>
         <h2 class="font-serif text-4xl sm:text-5xl md:text-6xl text-[#445332] font-normal tracking-tight">Dove alloggiare</h2>
         <div class="w-16 h-0.5 bg-[#445332]/30 mx-auto mt-4"></div>
         <p class="text-gray-600 mt-5 text-sm sm:text-base font-light max-w-2xl mx-auto italic font-serif">
           "Per chi viene da fuori, sentitevi liberi: questi sono solo alcuni suggerimenti e strutture consigliate nella zona della cerimonia e del ricevimento."
         </p>
 
-        <!-- Category Filters -->
         <div class="flex items-center justify-center flex-wrap gap-3 mt-10">
           <button onclick="filterAccommodations('all')" id="btn-all" class="filter-btn active bg-[#445332] text-white text-sm font-medium tracking-wide px-6 py-2.5 transition border border-[#445332]">
             Tutti gli alloggi (9)
@@ -258,26 +208,16 @@
         </div>
       </div>
 
-      <!-- Accommodations Grid -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="accommodations-grid">
 
-        <!-- 1. Casa Polly - DH Villas -->
         <div class="hotel-card bg-[#F9F8F4] border border-[#445332]/15 p-6 sm:p-7 flex flex-col justify-between hover:border-[#445332] hover:shadow-md transition group" data-category="ricevimento">
           <div>
             <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="text-[15px] font-medium text-[#445332] border border-[#445332]/30 px-3 py-1">
-                Hotel 4 stelle
-              </span>
-              <span class="text-[15px] font-medium text-amber-900 bg-amber-50 border border-amber-200 px-3 py-1">
-                Ricevimento
-              </span>
+              <span class="text-[15px] font-medium text-[#445332] border border-[#445332]/30 px-3 py-1">Hotel 4 stelle</span>
+              <span class="text-[15px] font-medium text-amber-900 bg-amber-50 border border-amber-200 px-3 py-1">Ricevimento</span>
             </div>
-            <h3 class="font-serif text-2xl text-[#445332] font-medium mb-2 group-hover:text-gold-dark transition">
-              Casa Polly - DH Villas
-            </h3>
-            <p class="text-[15px] sm:text-base text-gray-600 font-light mb-4 leading-relaxed">
-              Elegante sistemazione con piscina immersa nelle colline marchigiane.
-            </p>
+            <h3 class="font-serif text-2xl text-[#445332] font-medium mb-2 group-hover:text-gold-dark transition">Casa Polly - DH Villas</h3>
+            <p class="text-[15px] sm:text-base text-gray-600 font-light mb-4 leading-relaxed">Elegante sistemazione con piscina immersa nelle colline marchigiane.</p>
           </div>
           <a href="https://dhvillas.com/property/175-casa-polly-6/" target="_blank" rel="noopener noreferrer" class="mt-4 w-full text-center bg-[#445332] text-white hover:bg-[#354127] text-sm font-medium tracking-wide py-2.5 px-4 transition flex items-center justify-center space-x-2">
             <span>Visita il sito</span>
@@ -285,23 +225,14 @@
           </a>
         </div>
 
-        <!-- 2. Agriturismo Pascucci -->
         <div class="hotel-card bg-[#F9F8F4] border border-[#445332]/15 p-6 sm:p-7 flex flex-col justify-between hover:border-[#445332] hover:shadow-md transition group" data-category="chiesa">
           <div>
             <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="text-[15px] font-medium text-[#445332] border border-[#445332]/30 px-3 py-1">
-                Hotel 4 stelle
-              </span>
-              <span class="text-[15px] font-medium text-emerald-900 bg-emerald-50 border border-emerald-200 px-3 py-1">
-                Chiesa
-              </span>
+              <span class="text-[15px] font-medium text-[#445332] border border-[#445332]/30 px-3 py-1">Hotel 4 stelle</span>
+              <span class="text-[15px] font-medium text-emerald-900 bg-emerald-50 border border-emerald-200 px-3 py-1">Chiesa</span>
             </div>
-            <h3 class="font-serif text-2xl text-[#445332] font-medium mb-2 group-hover:text-gold-dark transition">
-              Agriturismo Pascucci
-            </h3>
-            <p class="text-[15px] sm:text-base text-gray-600 font-light mb-4 leading-relaxed">
-              Tipico casolare in pietra, comfort e quiete a pochi minuti dal centro storico.
-            </p>
+            <h3 class="font-serif text-2xl text-[#445332] font-medium mb-2 group-hover:text-gold-dark transition">Agriturismo Pascucci</h3>
+            <p class="text-[15px] sm:text-base text-gray-600 font-light mb-4 leading-relaxed">Tipico casolare in pietra, comfort e quiete a pochi minuti dal centro storico.</p>
           </div>
           <a href="https://www.agriturismopascucci.it/en/home/" target="_blank" rel="noopener noreferrer" class="mt-4 w-full text-center bg-[#445332] text-white hover:bg-[#354127] text-sm font-medium tracking-wide py-2.5 px-4 transition flex items-center justify-center space-x-2">
             <span>Visita il sito</span>
@@ -309,23 +240,14 @@
           </a>
         </div>
 
-        <!-- 3. Oltremodo B&B - Piccola Dimora -->
         <div class="hotel-card bg-[#F9F8F4] border border-[#445332]/15 p-6 sm:p-7 flex flex-col justify-between hover:border-[#445332] hover:shadow-md transition group" data-category="chiesa">
           <div>
             <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="text-[15px] font-medium text-[#445332] border border-[#445332]/30 px-3 py-1">
-                Bed & breakfast
-              </span>
-              <span class="text-[15px] font-medium text-emerald-900 bg-emerald-50 border border-emerald-200 px-3 py-1">
-                Chiesa
-              </span>
+              <span class="text-[15px] font-medium text-[#445332] border border-[#445332]/30 px-3 py-1">Bed &amp; breakfast</span>
+              <span class="text-[15px] font-medium text-emerald-900 bg-emerald-50 border border-emerald-200 px-3 py-1">Chiesa</span>
             </div>
-            <h3 class="font-serif text-2xl text-[#445332] font-medium mb-2 group-hover:text-gold-dark transition">
-              Oltremodo B&B
-            </h3>
-            <p class="text-[15px] sm:text-base text-gray-600 font-light mb-4 leading-relaxed">
-              Piccola Dimora accogliente e moderna, comodissima per raggiungere la chiesa.
-            </p>
+            <h3 class="font-serif text-2xl text-[#445332] font-medium mb-2 group-hover:text-gold-dark transition">Oltremodo B&amp;B</h3>
+            <p class="text-[15px] sm:text-base text-gray-600 font-light mb-4 leading-relaxed">Piccola Dimora accogliente e moderna, comodissima per raggiungere la chiesa.</p>
           </div>
           <a href="https://www.stayoltremodo.it/" target="_blank" rel="noopener noreferrer" class="mt-4 w-full text-center bg-[#445332] text-white hover:bg-[#354127] text-sm font-medium tracking-wide py-2.5 px-4 transition flex items-center justify-center space-x-2">
             <span>Visita il sito</span>
@@ -333,23 +255,14 @@
           </a>
         </div>
 
-        <!-- 4. Angelina Urban Lodge -->
         <div class="hotel-card bg-[#F9F8F4] border border-[#445332]/15 p-6 sm:p-7 flex flex-col justify-between hover:border-[#445332] hover:shadow-md transition group" data-category="chiesa">
           <div>
             <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="text-[15px] font-medium text-[#445332] border border-[#445332]/30 px-3 py-1">
-                Hotel 3 stelle
-              </span>
-              <span class="text-[15px] font-medium text-emerald-900 bg-emerald-50 border border-emerald-200 px-3 py-1">
-                Chiesa
-              </span>
+              <span class="text-[15px] font-medium text-[#445332] border border-[#445332]/30 px-3 py-1">Hotel 3 stelle</span>
+              <span class="text-[15px] font-medium text-emerald-900 bg-emerald-50 border border-emerald-200 px-3 py-1">Chiesa</span>
             </div>
-            <h3 class="font-serif text-2xl text-[#445332] font-medium mb-2 group-hover:text-gold-dark transition">
-              Angelina Urban Lodge
-            </h3>
-            <p class="text-[15px] sm:text-base text-gray-600 font-light mb-4 leading-relaxed">
-              Lodge urbano curato nei dettagli, situato vicino ai punti di interesse di Tolentino.
-            </p>
+            <h3 class="font-serif text-2xl text-[#445332] font-medium mb-2 group-hover:text-gold-dark transition">Angelina Urban Lodge</h3>
+            <p class="text-[15px] sm:text-base text-gray-600 font-light mb-4 leading-relaxed">Lodge urbano curato nei dettagli, situato vicino ai punti di interesse di Tolentino.</p>
           </div>
           <a href="https://www.angelina.it/urbanlodge/en/" target="_blank" rel="noopener noreferrer" class="mt-4 w-full text-center bg-[#445332] text-white hover:bg-[#354127] text-sm font-medium tracking-wide py-2.5 px-4 transition flex items-center justify-center space-x-2">
             <span>Visita il sito</span>
@@ -357,23 +270,14 @@
           </a>
         </div>
 
-        <!-- 5. Il Roccolo Di Valcerasa -->
         <div class="hotel-card bg-[#F9F8F4] border border-[#445332]/15 p-6 sm:p-7 flex flex-col justify-between hover:border-[#445332] hover:shadow-md transition group" data-category="ricevimento">
           <div>
             <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="text-[15px] font-medium text-[#445332] border border-[#445332]/30 px-3 py-1">
-                Hotel 4 stelle
-              </span>
-              <span class="text-[15px] font-medium text-amber-900 bg-amber-50 border border-amber-200 px-3 py-1">
-                Ricevimento
-              </span>
+              <span class="text-[15px] font-medium text-[#445332] border border-[#445332]/30 px-3 py-1">Hotel 4 stelle</span>
+              <span class="text-[15px] font-medium text-amber-900 bg-amber-50 border border-amber-200 px-3 py-1">Ricevimento</span>
             </div>
-            <h3 class="font-serif text-2xl text-[#445332] font-medium mb-2 group-hover:text-gold-dark transition">
-              Il Roccolo Di Valcerasa
-            </h3>
-            <p class="text-[15px] sm:text-base text-gray-600 font-light mb-4 leading-relaxed">
-              Country house affascinante e rilassante, a brevissima distanza dal Casolare dei segreti.
-            </p>
+            <h3 class="font-serif text-2xl text-[#445332] font-medium mb-2 group-hover:text-gold-dark transition">Il Roccolo Di Valcerasa</h3>
+            <p class="text-[15px] sm:text-base text-gray-600 font-light mb-4 leading-relaxed">Country house affascinante e rilassante, a brevissima distanza dal Casolare dei segreti.</p>
           </div>
           <a href="https://www.countryhouseilroccolo.it/" target="_blank" rel="noopener noreferrer" class="mt-4 w-full text-center bg-[#445332] text-white hover:bg-[#354127] text-sm font-medium tracking-wide py-2.5 px-4 transition flex items-center justify-center space-x-2">
             <span>Visita il sito</span>
@@ -381,23 +285,14 @@
           </a>
         </div>
 
-        <!-- 6. B&B ARDEA -->
         <div class="hotel-card bg-[#F9F8F4] border border-[#445332]/15 p-6 sm:p-7 flex flex-col justify-between hover:border-[#445332] hover:shadow-md transition group" data-category="chiesa">
           <div>
             <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="text-[15px] font-medium text-[#445332] border border-[#445332]/30 px-3 py-1">
-                Bed & breakfast
-              </span>
-              <span class="text-[15px] font-medium text-emerald-900 bg-emerald-50 border border-emerald-200 px-3 py-1">
-                Chiesa
-              </span>
+              <span class="text-[15px] font-medium text-[#445332] border border-[#445332]/30 px-3 py-1">Bed &amp; breakfast</span>
+              <span class="text-[15px] font-medium text-emerald-900 bg-emerald-50 border border-emerald-200 px-3 py-1">Chiesa</span>
             </div>
-            <h3 class="font-serif text-2xl text-[#445332] font-medium mb-2 group-hover:text-gold-dark transition">
-              B&B Ardea
-            </h3>
-            <p class="text-[15px] sm:text-base text-gray-600 font-light mb-4 leading-relaxed">
-              Ambiente familiare, pulito e comodo a pochi passi dal centro di Tolentino.
-            </p>
+            <h3 class="font-serif text-2xl text-[#445332] font-medium mb-2 group-hover:text-gold-dark transition">B&amp;B Ardea</h3>
+            <p class="text-[15px] sm:text-base text-gray-600 font-light mb-4 leading-relaxed">Ambiente familiare, pulito e comodo a pochi passi dal centro di Tolentino.</p>
           </div>
           <a href="https://maps.app.goo.gl/vxFQ6WvY64TZwNjP8" target="_blank" rel="noopener noreferrer" class="mt-4 w-full text-center bg-[#445332] text-white hover:bg-[#354127] text-sm font-medium tracking-wide py-2.5 px-4 transition flex items-center justify-center space-x-2">
             <span>Vedi su Google Maps</span>
@@ -405,23 +300,14 @@
           </a>
         </div>
 
-        <!-- 7. Il Villino -->
         <div class="hotel-card bg-[#F9F8F4] border border-[#445332]/15 p-6 sm:p-7 flex flex-col justify-between hover:border-[#445332] hover:shadow-md transition group" data-category="ricevimento">
           <div>
             <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="text-[15px] font-medium text-[#445332] border border-[#445332]/30 px-3 py-1">
-                Country house
-              </span>
-              <span class="text-[15px] font-medium text-amber-900 bg-amber-50 border border-amber-200 px-3 py-1">
-                Ricevimento
-              </span>
+              <span class="text-[15px] font-medium text-[#445332] border border-[#445332]/30 px-3 py-1">Country house</span>
+              <span class="text-[15px] font-medium text-amber-900 bg-amber-50 border border-amber-200 px-3 py-1">Ricevimento</span>
             </div>
-            <h3 class="font-serif text-2xl text-[#445332] font-medium mb-2 group-hover:text-gold-dark transition">
-              Il Villino
-            </h3>
-            <p class="text-[15px] sm:text-base text-gray-600 font-light mb-4 leading-relaxed">
-              Ristorante e Country house con vista panoramica sulle colline circostanti.
-            </p>
+            <h3 class="font-serif text-2xl text-[#445332] font-medium mb-2 group-hover:text-gold-dark transition">Il Villino</h3>
+            <p class="text-[15px] sm:text-base text-gray-600 font-light mb-4 leading-relaxed">Ristorante e Country house con vista panoramica sulle colline circostanti.</p>
           </div>
           <a href="https://www.ilvillinoristorante.it/" target="_blank" rel="noopener noreferrer" class="mt-4 w-full text-center bg-[#445332] text-white hover:bg-[#354127] text-sm font-medium tracking-wide py-2.5 px-4 transition flex items-center justify-center space-x-2">
             <span>Visita il sito</span>
@@ -429,23 +315,14 @@
           </a>
         </div>
 
-        <!-- 8. OH! Outdoor Hostel San Lorenzo -->
         <div class="hotel-card bg-[#F9F8F4] border border-[#445332]/15 p-6 sm:p-7 flex flex-col justify-between hover:border-[#445332] hover:shadow-md transition group" data-category="ricevimento">
           <div>
             <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="text-[15px] font-medium text-[#445332] border border-[#445332]/30 px-3 py-1">
-                Hostel
-              </span>
-              <span class="text-[15px] font-medium text-amber-900 bg-amber-50 border border-amber-200 px-3 py-1">
-                Ricevimento
-              </span>
+              <span class="text-[15px] font-medium text-[#445332] border border-[#445332]/30 px-3 py-1">Hostel</span>
+              <span class="text-[15px] font-medium text-amber-900 bg-amber-50 border border-amber-200 px-3 py-1">Ricevimento</span>
             </div>
-            <h3 class="font-serif text-2xl text-[#445332] font-medium mb-2 group-hover:text-gold-dark transition">
-              OH! Hostel San Lorenzo
-            </h3>
-            <p class="text-[15px] sm:text-base text-gray-600 font-light mb-4 leading-relaxed">
-              Soluzione giovane, immersa nel verde e ideale per gruppi di amici.
-            </p>
+            <h3 class="font-serif text-2xl text-[#445332] font-medium mb-2 group-hover:text-gold-dark transition">OH! Hostel San Lorenzo</h3>
+            <p class="text-[15px] sm:text-base text-gray-600 font-light mb-4 leading-relaxed">Soluzione giovane, immersa nel verde e ideale per gruppi di amici.</p>
           </div>
           <a href="https://ohsanlorenzo.it/" target="_blank" rel="noopener noreferrer" class="mt-4 w-full text-center bg-[#445332] text-white hover:bg-[#354127] text-sm font-medium tracking-wide py-2.5 px-4 transition flex items-center justify-center space-x-2">
             <span>Visita il sito</span>
@@ -453,23 +330,14 @@
           </a>
         </div>
 
-        <!-- 9. Interno Marche -->
         <div class="hotel-card bg-[#F9F8F4] border border-[#445332]/15 p-6 sm:p-7 flex flex-col justify-between hover:border-[#445332] hover:shadow-md transition group" data-category="chiesa">
           <div>
             <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="text-[15px] font-medium text-[#445332] border border-[#445332]/30 px-3 py-1">
-                Hotel 4 stelle
-              </span>
-              <span class="text-[15px] font-medium text-emerald-900 bg-emerald-50 border border-emerald-200 px-3 py-1">
-                Chiesa
-              </span>
+              <span class="text-[15px] font-medium text-[#445332] border border-[#445332]/30 px-3 py-1">Hotel 4 stelle</span>
+              <span class="text-[15px] font-medium text-emerald-900 bg-emerald-50 border border-emerald-200 px-3 py-1">Chiesa</span>
             </div>
-            <h3 class="font-serif text-2xl text-[#445332] font-medium mb-2 group-hover:text-gold-dark transition">
-              Interno Marche
-            </h3>
-            <p class="text-[15px] sm:text-base text-gray-600 font-light mb-4 leading-relaxed">
-              Design hotel a 4 stelle unico nel suo genere, situato nel cuore di Tolentino.
-            </p>
+            <h3 class="font-serif text-2xl text-[#445332] font-medium mb-2 group-hover:text-gold-dark transition">Interno Marche</h3>
+            <p class="text-[15px] sm:text-base text-gray-600 font-light mb-4 leading-relaxed">Design hotel a 4 stelle unico nel suo genere, situato nel cuore di Tolentino.</p>
           </div>
           <a href="https://internomarche.it/" target="_blank" rel="noopener noreferrer" class="mt-4 w-full text-center bg-[#445332] text-white hover:bg-[#354127] text-sm font-medium tracking-wide py-2.5 px-4 transition flex items-center justify-center space-x-2">
             <span>Visita il sito</span>
@@ -478,43 +346,32 @@
         </div>
 
       </div>
-
     </div>
   </section>
 
-  <!-- ==============================================
-       SEZIONE 3: LISTA NOZZE & REGALO
-       ============================================== -->
+  <!-- Regali -->
   <section id="regali" class="py-24 px-4 bg-[#445332] text-white relative">
-    
     <div class="max-w-4xl mx-auto relative z-10">
-      
-      <!-- Section Header with MoonTime accent -->
+
       <div class="text-center mb-16">
         <span class="font-moontime text-3xl sm:text-4xl text-gold-light block mb-1">con il cuore</span>
-        <h2 class="font-serif text-4xl sm:text-5xl md:text-6xl text-white font-normal tracking-tight">Lista nozze & regali</h2>
+        <h2 class="font-serif text-4xl sm:text-5xl md:text-6xl text-white font-normal tracking-tight">Lista nozze &amp; regali</h2>
         <div class="w-16 h-0.5 bg-gold/50 mx-auto mt-4"></div>
 
-        <!-- Heartfelt note from couple -->
         <div class="mt-10 max-w-2xl mx-auto glass-card p-7 sm:p-9 border border-white/20 text-center">
           <p class="font-serif italic text-xl sm:text-2xl text-white leading-relaxed mb-4">
             "Il regalo migliore che potete farci è senza dubbio condividere con noi questa giornata speciale."
           </p>
           <p class="text-sm sm:text-base text-white/85 font-light leading-relaxed">
-            Tuttavia, se avete il desiderio di donarci qualcosa, condividiamo con voi che quest’anno inizieremo la nostra vita insieme nella bella città di <strong>Torino</strong>. Le spese saranno tante e qualsiasi aiuto sarà accolto con immensa gratitudine! ❤️
+            Tuttavia, se avete il desiderio di donarci qualcosa, condividiamo con voi che quest'anno inizieremo la nostra vita insieme nella bella città di <strong>Torino</strong>. Le spese saranno tante e qualsiasi aiuto sarà accolto con immensa gratitudine! ❤️
           </p>
         </div>
       </div>
 
-      <!-- Gift Options Cards -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
-        
-        <!-- Option 1: IBAN & Torino New Life -->
-        <div class="glass-card p-7 sm:p-8 flex flex-col justify-between border border-white/20 relative">
-          <div class="absolute -top-3.5 left-6 bg-gold text-[#445332] text-[15px] font-medium px-3.5 py-1">
-            Inizio vita a Torino
-          </div>
 
+        <div class="glass-card p-7 sm:p-8 flex flex-col justify-between border border-white/20 relative">
+          <div class="absolute -top-3.5 left-6 bg-gold text-[#445332] text-[15px] font-medium px-3.5 py-1">Inizio vita a Torino</div>
           <div>
             <div class="flex items-center space-x-3 mb-5 mt-2">
               <div class="w-10 h-10 border border-gold/40 flex items-center justify-center text-gold">
@@ -535,9 +392,7 @@
               </div>
               <div>
                 <span class="text-[15px] text-white/75 block">Iban</span>
-                <span id="iban-text" class="font-mono text-sm tracking-wider text-gold font-medium break-all">
-                  IT00000000000000000000
-                </span>
+                <span id="iban-text" class="font-mono text-sm tracking-wider text-gold font-medium break-all">IT00000000000000000000</span>
               </div>
             </div>
           </div>
@@ -549,18 +404,12 @@
               </svg>
               <span id="copy-text">Copia Iban</span>
             </button>
-            <p id="copy-feedback" class="text-center text-[15px] text-gold-light mt-2 opacity-0 transition-opacity">
-              Iban copiato negli appunti!
-            </p>
+            <p id="copy-feedback" class="text-center text-[15px] text-gold-light mt-2 opacity-0 transition-opacity">Iban copiato negli appunti!</p>
           </div>
         </div>
 
-        <!-- Option 2: Luna di Miele (Vietnam) -->
         <div class="glass-card p-7 sm:p-8 flex flex-col justify-between border border-white/20 relative">
-          <div class="absolute -top-3.5 left-6 bg-gold text-[#445332] text-[15px] font-medium px-3.5 py-1">
-            Viaggio di nozze 🇻🇳
-          </div>
-
+          <div class="absolute -top-3.5 left-6 bg-gold text-[#445332] text-[15px] font-medium px-3.5 py-1">Viaggio di nozze 🇻🇳</div>
           <div>
             <div class="flex items-center space-x-3 mb-5 mt-2">
               <div class="w-10 h-10 border border-gold/40 flex items-center justify-center text-gold">
@@ -595,17 +444,13 @@
         </div>
 
       </div>
-
     </div>
   </section>
 
-  <!-- ==============================================
-       SEZIONE 4: RSVP (GOOGLE FORM EMBED)
-       ============================================== -->
+  <!-- RSVP -->
   <section id="rsvp" class="py-24 px-4 bg-[#F9F8F4]">
     <div class="max-w-3xl mx-auto">
-      
-      <!-- Section Header with MoonTime accent -->
+
       <div class="text-center mb-12">
         <span class="font-moontime text-3xl sm:text-4xl text-[#445332] block mb-1">vi aspettiamo</span>
         <h2 class="font-serif text-4xl sm:text-5xl md:text-6xl text-[#445332] font-normal tracking-tight">Conferma la tua presenza</h2>
@@ -615,21 +460,19 @@
         </p>
       </div>
 
-      <!-- Google Form Embed Container -->
       <div class="bg-white border border-[#445332]/20 shadow-sm p-1 sm:p-4 max-w-2xl mx-auto overflow-hidden">
-        <iframe 
-          src="https://docs.google.com/forms/d/e/1FAIpQLSd_bzaWPSW-2knmuhTqAe7Ia1KX2y0-RtSS_VIvRjTwkVgPdg/viewform?embedded=true" 
-          width="100%" 
-          height="1000" 
-          frameborder="0" 
-          marginheight="0" 
+        <iframe
+          src="https://docs.google.com/forms/d/e/1FAIpQLSd_bzaWPSW-2knmuhTqAe7Ia1KX2y0-RtSS_VIvRjTwkVgPdg/viewform?embedded=true"
+          width="100%"
+          height="1000"
+          frameborder="0"
+          marginheight="0"
           marginwidth="0"
           class="w-full max-w-[640px] border-0 mx-auto block h-[980px] md:h-[1020px]">
           Caricamento…
         </iframe>
       </div>
 
-      <!-- Quick Fallback link if browser blocks iframe -->
       <div class="text-center mt-6">
         <a href="https://docs.google.com/forms/d/e/1FAIpQLSd_bzaWPSW-2knmuhTqAe7Ia1KX2y0-RtSS_VIvRjTwkVgPdg/viewform" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-[15px] text-[#445332]/80 hover:text-[#445332] transition space-x-2 font-medium">
           <span>Non riesci a visualizzare il modulo? Clicca qui per aprirlo a schermo intero</span>
@@ -640,13 +483,10 @@
     </div>
   </section>
 
-  <!-- ==============================================
-       FOOTER
-       ============================================== -->
+  <!-- Footer -->
   <footer class="bg-[#445332] text-white py-20 px-4 border-t border-white/10 text-center relative">
     <div class="max-w-4xl mx-auto space-y-6">
-      
-      <!-- Monogram with matching vertical interlocking rings -->
+
       <div class="flex items-center justify-center space-x-2 text-white opacity-90">
         <span class="font-serif text-2xl font-light">M</span>
         <svg class="w-4 h-7 text-white inline" viewBox="0 0 24 34" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -656,71 +496,14 @@
         <span class="font-serif text-2xl font-light">M</span>
       </div>
 
-      <p class="font-moontime text-4xl md:text-5xl text-gold-light">
-        Maria e Miraxh
-      </p>
-
-      <p class="font-serif text-base tracking-wider text-white/85">
-        01 Maggio 2027 · Tolentino (MC)
-      </p>
-
+      <p class="font-moontime text-4xl md:text-5xl text-gold-light">Maria e Miraxh</p>
+      <p class="font-serif text-base tracking-wider text-white/85">01 Maggio 2027 · Tolentino (MC)</p>
       <div class="w-16 h-px bg-gold/40 mx-auto"></div>
+      <p class="text-[15px] text-white/70 font-light tracking-wider">Non vediamo l'ora di festeggiare con voi!</p>
 
-      <p class="text-[15px] text-white/70 font-light tracking-wider">
-        Non vediamo l'ora di festeggiare con voi!
-      </p>
     </div>
   </footer>
 
-  <!-- ==============================================
-       JAVASCRIPT LOGIC
-       ============================================== -->
-  <script>
-    // 1. COPY IBAN TO CLIPBOARD
-    function copyIBAN() {
-      const ibanText = document.getElementById('iban-text').innerText.trim();
-      navigator.clipboard.writeText(ibanText).then(() => {
-        const feedback = document.getElementById('copy-feedback');
-        const copyText = document.getElementById('copy-text');
-        
-        copyText.innerText = "Copiato!";
-        feedback.classList.remove('opacity-0');
-        
-        setTimeout(() => {
-          copyText.innerText = "Copia Iban";
-          feedback.classList.add('opacity-0');
-        }, 2500);
-      }).catch(err => {
-        alert("IBAN: " + ibanText);
-      });
-    }
-
-    // 2. FILTER ACCOMMODATIONS
-    function filterAccommodations(category) {
-      const cards = document.querySelectorAll('.hotel-card');
-      const buttons = document.querySelectorAll('.filter-btn');
-
-      // Update active button state
-      buttons.forEach(btn => {
-        btn.classList.remove('bg-[#445332]', 'text-white', 'border-[#445332]');
-        btn.classList.add('bg-transparent', 'text-[#445332]', 'border-[#445332]/30');
-      });
-
-      const activeBtn = document.getElementById('btn-' + category);
-      if (activeBtn) {
-        activeBtn.classList.remove('bg-transparent', 'text-[#445332]', 'border-[#445332]/30');
-        activeBtn.classList.add('bg-[#445332]', 'text-white', 'border-[#445332]');
-      }
-
-      // Filter cards
-      cards.forEach(card => {
-        if (category === 'all' || card.getAttribute('data-category') === category) {
-          card.style.display = 'flex';
-        } else {
-          card.style.display = 'none';
-        }
-      });
-    }
-  </script>
+  <script src="scripts.js"></script>
 </body>
 </html>

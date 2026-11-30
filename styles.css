@@ -1,0 +1,22 @@
+@font-face {
+  font-family: 'MoonTime';
+  src: url('fonts/MoonTime-Regular.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+.font-moontime {
+  font-family: 'MoonTime', cursive !important;
+}
+
+.hero-bg {
+  background-color: #445332;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
