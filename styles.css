@@ -73,22 +73,22 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background-color: #ffffff;
-  color: #445332;
-  border: 2px solid rgba(0, 0, 0, 0.2);
+  background-color: #FCF4E1;
+  color: #29331e;
+  border: 1px solid rgba(41, 51, 30, 0.25);
   border-radius: 8px;
-  padding: 6px 10px;
-  font-family: 'Poppins', sans-serif;
+  padding: 6px 12px;
+  font-family: 'Fraunces', serif;
   font-size: 15px;
-  font-weight: 500;
+  font-weight: 400;
   cursor: pointer;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
   transition: background-color 0.2s, color 0.2s;
 }
 
 .leaflet-recenter-btn:hover {
-  background-color: #445332;
-  color: #ffffff;
+  background-color: #F5E9CE;
+  color: #29331e;
 }
 
 @media (max-width: 767px) {

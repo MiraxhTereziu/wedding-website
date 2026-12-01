@@ -37,6 +37,7 @@ const accommodations = [
   {
     name: 'Casa Polly - DH Villas',
     type: 'Hotel 4 stelle',
+    address: 'Pollenza (MC)',
     category: 'ricevimento',
     categoryLabel: 'Ricevimento',
     lat: 43.26777,
@@ -48,6 +49,7 @@ const accommodations = [
   {
     name: 'Agriturismo Pascucci',
     type: 'Hotel 4 stelle',
+    address: 'Contrada Pianibianchi, 54/A — Tolentino (MC)',
     category: 'chiesa',
     categoryLabel: 'Chiesa',
     lat: 43.19146,
@@ -59,6 +61,7 @@ const accommodations = [
   {
     name: 'Oltremodo B&B',
     type: 'Bed & breakfast',
+    address: 'Contrada Pianibianchi, 11 — Tolentino (MC)',
     category: 'chiesa',
     categoryLabel: 'Chiesa',
     lat: 43.20500,
@@ -70,17 +73,19 @@ const accommodations = [
   {
     name: 'Angelina Urban Lodge',
     type: 'Hotel 3 stelle',
+    address: 'Via della Pace, 36 — Tolentino (MC)',
     category: 'chiesa',
     categoryLabel: 'Chiesa',
     lat: 43.21014,
     lng: 13.28480,
-    image: 'images/alloggi/angelina.png',
+    image: 'images/alloggi/angelina.jpg',
     url: 'https://www.angelina.it/urbanlodge/en/',
     cta: 'Visita il sito'
   },
   {
     name: 'Il Roccolo Di Valcerasa',
     type: 'Hotel 4 stelle',
+    address: 'Contrada Valcerasa, 60 — Treia (MC)',
     category: 'ricevimento',
     categoryLabel: 'Ricevimento',
     lat: 43.29188,
@@ -92,6 +97,7 @@ const accommodations = [
   {
     name: 'B&B Ardea',
     type: 'Bed & breakfast',
+    address: 'Via Antonio Gramsci, 53 — Tolentino (MC)',
     category: 'chiesa',
     categoryLabel: 'Chiesa',
     lat: 43.21146,
@@ -103,6 +109,7 @@ const accommodations = [
   {
     name: 'Il Villino',
     type: 'Country house',
+    address: 'Contrada San Carlo, 29 — Treia (MC)',
     category: 'ricevimento',
     categoryLabel: 'Ricevimento',
     lat: 43.31704,
@@ -114,6 +121,7 @@ const accommodations = [
   {
     name: 'OH! Hostel San Lorenzo',
     type: 'Hostel',
+    address: 'Contrada San Lorenzo, 13 — Treia (MC)',
     category: 'ricevimento',
     categoryLabel: 'Ricevimento',
     lat: 43.31625,
@@ -125,6 +133,7 @@ const accommodations = [
   {
     name: 'Interno Marche',
     type: 'Hotel 4 stelle',
+    address: 'Viale Cesare Battisti, 15 — Tolentino (MC)',
     category: 'chiesa',
     categoryLabel: 'Chiesa',
     lat: 43.21108,
@@ -169,11 +178,12 @@ function buildAccommodationPopup(item) {
         <div class="mb-2.5">
           <span class="text-[15px] font-medium text-[#445332] border border-[#445332]/30 rounded-md px-2.5 py-0.5 inline-block">${item.type}</span>
         </div>
-        <h3 class="font-serif text-xl text-[#445332] font-medium leading-snug mb-3">${item.name}</h3>
+        <h3 class="font-serif text-xl text-[#445332] font-medium leading-snug mb-1.5">${item.name}</h3>
+        <p class="text-[15px] text-gray-600 font-light leading-snug mb-3">${item.address}</p>
         <a href="${item.url}" target="_blank" rel="noopener noreferrer"
-           class="w-full text-center bg-[#445332] text-white hover:bg-[#354127] rounded-lg text-[15px] font-medium tracking-wide py-2 px-3 transition flex items-center justify-center space-x-1.5">
-          <span class="text-white">${item.cta}</span>
-          <svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+           class="w-full text-center bg-[#FCF4E1] hover:bg-[#F5E9CE] text-[#29331e] border border-[#29331e]/20 font-serif font-normal rounded-lg text-base py-2 px-3 transition flex items-center justify-center space-x-1.5">
+          <span class="text-[#29331e]">${item.cta}</span>
+          <svg class="w-3.5 h-3.5 text-[#29331e]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
           </svg>
         </a>
@@ -188,8 +198,8 @@ function buildVenuePopup(venue) {
       <span class="text-[15px] font-medium text-[#C46630] border border-[#C46630]/30 rounded-md px-2.5 py-0.5 inline-block mb-2">${venue.subtitle}</span>
       <h3 class="font-serif text-xl text-[#445332] font-medium leading-snug mb-3">${venue.name}</h3>
       <a href="${venue.url}" target="_blank" rel="noopener noreferrer"
-         class="w-full text-center bg-[#C46630] text-white hover:opacity-90 rounded-lg text-[15px] font-medium tracking-wide py-2 px-3 transition flex items-center justify-center space-x-1.5">
-        <span class="text-white">Apri su Google Maps</span>
+         class="w-full text-center bg-[#FCF4E1] hover:bg-[#F5E9CE] text-[#29331e] border border-[#29331e]/20 font-serif font-normal rounded-lg text-base py-2 px-3 transition flex items-center justify-center space-x-1.5">
+        <span class="text-[#29331e]">Apri su Google Maps</span>
       </a>
     </div>
   `;
@@ -209,11 +219,12 @@ function renderCarousel() {
           <div class="mb-3">
             <span class="text-[15px] font-medium text-[#445332] border border-[#445332]/30 rounded-md px-2.5 py-0.5 inline-block">${item.type}</span>
           </div>
-          <h3 class="font-serif text-2xl text-[#445332] font-medium mb-4 group-hover:text-gold-dark transition">${item.name}</h3>
+          <h3 class="font-serif text-2xl text-[#445332] font-medium mb-1.5 group-hover:text-gold-dark transition">${item.name}</h3>
+          <p class="text-[15px] text-gray-600 font-light leading-snug mb-4">${item.address}</p>
         </div>
       </div>
       <div class="p-5 pt-0">
-        <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-[#445332] text-white hover:bg-[#354127] rounded-lg text-sm font-medium tracking-wide py-2.5 px-4 transition flex items-center justify-center space-x-2">
+        <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-[#FCF4E1] hover:bg-[#F5E9CE] text-[#29331e] border border-[#29331e]/20 font-serif font-normal rounded-lg text-base py-2.5 px-4 transition flex items-center justify-center space-x-2">
           <span>${item.cta}</span>
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
         </a>
@@ -311,4 +322,29 @@ function initAccommodationsMap() {
   addRecenterControl();
 }
 
-document.addEventListener('DOMContentLoaded', initAccommodationsMap);
+function initNavbarRsvpVisibility() {
+  const heroCta = document.getElementById('hero-rsvp-cta');
+  const navCta = document.getElementById('nav-rsvp-cta');
+  if (!heroCta || !navCta) return;
+
+  const updateNavCta = () => {
+    const isDesktop = window.innerWidth >= 768;
+    const passed = isDesktop || heroCta.getBoundingClientRect().bottom <= 72;
+    if (passed) {
+      navCta.classList.remove('opacity-0', 'pointer-events-none', '-translate-y-1');
+      navCta.classList.add('opacity-100', 'pointer-events-auto', 'translate-y-0');
+    } else {
+      navCta.classList.add('opacity-0', 'pointer-events-none', '-translate-y-1');
+      navCta.classList.remove('opacity-100', 'pointer-events-auto', 'translate-y-0');
+    }
+  };
+
+  window.addEventListener('scroll', updateNavCta, { passive: true });
+  window.addEventListener('resize', updateNavCta, { passive: true });
+  updateNavCta();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  initAccommodationsMap();
+  initNavbarRsvpVisibility();
+});
