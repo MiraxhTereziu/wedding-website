@@ -68,8 +68,7 @@
 
   <!-- Navbar -->
   <header class="fixed top-3 sm:top-4 left-0 right-0 z-50 px-4 flex justify-center pointer-events-none">
-    <div id="navbar-pill"
-      class="pointer-events-auto bg-[#FCF4E1]/35 backdrop-blur-sm border border-black/10 rounded-full shadow-lg
+    <div id="navbar-pill" class="pointer-events-auto bg-[#FCF4E1]/35 backdrop-blur-sm border border-black/10 rounded-full shadow-lg
       shadow-black/5 p-3.5 flex items-center gap-0 md:gap-8 text-black transition-all duration-300">
       <a href="#hero" class="flex items-center space-x-2 text-black hover:text-[#445332] transition shrink-0 px-2">
         <span class="font-serif text-lg font-medium">M</span>
@@ -82,8 +81,8 @@
       </a>
 
       <nav class="hidden md:flex items-center gap-6 text-[15px] tracking-wide font-medium text-black/80">
-        <a href="#alloggi" class="hover:text-[#445332] transition">Alloggi</a>
         <a href="#regali" class="hover:text-[#445332] transition">Regalo</a>
+        <a href="#alloggi" class="hover:text-[#445332] transition">Alloggi</a>
       </nav>
 
       <a id="nav-rsvp-cta" href="#rsvp"
@@ -139,147 +138,166 @@
                 &nbsp;·&nbsp; Ore 11:15</p>
             </div>
 
-              <div class="pt-3 flex flex-wrap items-center justify-center md:justify-start gap-3">
-                <a id="hero-rsvp-cta" href="#rsvp"
-                  class="inline-block bg-[#445332] hover:bg-[#354127] text-white font-sans text-sm sm:text-base font-medium tracking-wide rounded-full px-7 py-2.5 transition border border-[#445332]">
-                  Conferma presenza
-                </a>
-                <button type="button" onclick="addToCalendarAuto()"
-                  class="inline-block bg-[#FFFFFF] hover:bg-[#F9F8F4] text-[#87442C] font-sans text-sm sm:text-base font-medium tracking-wide rounded-full px-6 py-2.5 transition border border-[#87442C]/25">
-                  Aggiungi al calendario
-                </button>
-              </div>
-            </div>
-
-            <div class="md:hidden text-center pt-6 pb-2">
-              <a href="#hero-programme"
-                class="inline-flex flex-col items-center text-black/55 hover:text-black transition group space-y-1">
-                <span class="text-[15px] tracking-widest font-light">Programma</span>
-                <svg class="w-4 h-4 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                    d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-                </svg>
+            <div class="pt-3 flex flex-wrap items-center justify-center md:justify-start gap-3">
+              <a id="hero-rsvp-cta" href="#rsvp"
+                class="inline-block bg-[#445332] hover:bg-[#354127] text-white font-sans text-sm sm:text-base font-medium tracking-wide rounded-full px-7 py-2.5 transition border border-[#445332]">
+                Conferma presenza
               </a>
+              <button type="button" onclick="addToCalendarAuto()"
+                class="inline-block bg-[#FFFFFF] hover:bg-[#F9F8F4] text-[#87442C] font-sans text-sm sm:text-base font-medium tracking-wide rounded-full px-6 py-2.5 transition border border-[#87442C]/25">
+                Aggiungi al calendario
+              </button>
             </div>
           </div>
 
-          <!-- Right: Programme -->
-          <div id="hero-programme"
-            class="md:col-span-5 min-h-[calc(100dvh-5rem)] md:min-h-0 flex flex-col justify-between md:justify-center items-center md:items-start text-center md:text-left border-t border-black/15 md:border-t-0 md:border-l md:border-black/15 pt-16 pb-8 md:py-0 md:pl-10 lg:pl-14">
-            <div class="w-full space-y-8 my-auto">
-
-              <div class="w-full space-y-1">
-                <span
-                  class="font-serif text-5xl sm:text-6xl text-black font-light tracking-tight leading-none block">11:15</span>
-                <p class="font-serif text-lg sm:text-xl text-black font-normal mt-2">Celebrazione del
-                  matrimonio</p>
-                <p class="text-[15px] sm:text-base text-black/75 font-light tracking-wide">Chiesa di San
-                  Francesco</p>
-                <p class="text-[15px] text-black/65 font-light">Piazza Nicolò Mauruzi, Tolentino (MC)</p>
-                  <a href="https://maps.google.com/?q=Chiesa+di+San+Francesco+Piazza+Nicolo+Mauruzi+Tolentino+MC"
-                    target="_blank" rel="noopener noreferrer"
-                    class="inline-flex items-center text-[15px] font-medium text-[#87442C] hover:opacity-75 transition
-                    space-x-1.5 mt-2.5 pt-1">
-                    <span>Indicazioni</span>
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                    </svg>
-                  </a>
-              </div>
-
-              <div class="w-full space-y-1">
-                <span
-                  class="font-serif text-5xl sm:text-6xl text-black font-light tracking-tight leading-none block">13:00</span>
-                <p class="font-serif text-lg sm:text-xl text-black font-normal mt-2">Inizio ricevimento</p>
-                <p class="text-[15px] sm:text-base text-black/75 font-light tracking-wide">Casolare dei
-                  segreti</p>
-                <p class="text-[15px] text-black/65 font-light">Contrada San Lorenzo, 28 — Treia (MC)</p>
-                <a href="https://maps.google.com/?q=Casolare+dei+Segreti+Contrada+San+Lorenzo+28+Treia+MC"
-                  target="_blank" rel="noopener noreferrer"
-                  class="inline-flex items-center text-[15px] font-medium text-[#87442C] hover:opacity-75 transition
-                  space-x-1.5 mt-2.5 pt-1">
-                  <span>Indicazioni</span>
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                      d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                  </svg>
-                </a>
-              </div>
-
-            </div>
-
-            <div class="md:hidden text-center pt-8 pb-2">
-              <a href="#alloggi"
-                class="inline-flex flex-col items-center text-black/55 hover:text-black transition group space-y-1">
-                <span class="text-[15px] tracking-widest font-light">Alloggi</span>
-                <svg class="w-4 h-4 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                    d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-                </svg>
-              </a>
-            </div>
+          <div class="md:hidden text-center pt-6 pb-2">
+            <a href="#hero-programme"
+              class="inline-flex flex-col items-center text-black/55 hover:text-black transition group space-y-1">
+              <span class="text-[15px] tracking-widest font-light">Programma</span>
+              <svg class="w-4 h-4 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                  d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+              </svg>
+            </a>
           </div>
-
         </div>
-      </div>
 
-      <div class="hidden md:block text-center relative z-10 pb-4 pt-2">
-        <a href="#alloggi"
-          class="inline-flex flex-col items-center text-black/55 hover:text-black transition group space-y-1.5">
-          <span class="text-[15px] tracking-widest font-light">Scopri di più</span>
-          <svg class="w-4 h-4 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-          </svg>
-        </a>
+        <!-- Right: Programme -->
+        <div id="hero-programme"
+          class="md:col-span-5 min-h-[calc(100dvh-5rem)] md:min-h-0 flex flex-col justify-between md:justify-center items-center md:items-start text-center md:text-left border-t border-black/15 md:border-t-0 md:border-l md:border-black/15 pt-16 pb-8 md:py-0 md:pl-10 lg:pl-14">
+          <div class="w-full space-y-8 my-auto">
+
+            <div class="w-full space-y-1">
+              <span
+                class="font-serif text-5xl sm:text-6xl text-black font-light tracking-tight leading-none block">11:15</span>
+              <p class="font-serif text-lg sm:text-xl text-black font-normal mt-2">Celebrazione del
+                matrimonio</p>
+              <p class="text-[15px] sm:text-base text-black/75 font-light tracking-wide">Chiesa di San
+                Francesco</p>
+              <p class="text-[15px] text-black/65 font-light">Piazza Nicolò Mauruzi, Tolentino (MC)</p>
+              <a href="https://maps.google.com/?q=Chiesa+di+San+Francesco+Piazza+Nicolo+Mauruzi+Tolentino+MC"
+                target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-[15px] font-medium text-[#87442C] hover:opacity-75 transition
+                    space-x-1.5 mt-2.5 pt-1">
+                <span>Indicazioni</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </a>
+            </div>
+
+            <div class="w-full space-y-1">
+              <span
+                class="font-serif text-5xl sm:text-6xl text-black font-light tracking-tight leading-none block">13:00</span>
+              <p class="font-serif text-lg sm:text-xl text-black font-normal mt-2">Inizio ricevimento</p>
+              <p class="text-[15px] sm:text-base text-black/75 font-light tracking-wide">Casolare dei
+                segreti</p>
+              <p class="text-[15px] text-black/65 font-light">Contrada San Lorenzo, 28 — Treia (MC)</p>
+              <a href="https://maps.google.com/?q=Casolare+dei+Segreti+Contrada+San+Lorenzo+28+Treia+MC" target="_blank"
+                rel="noopener noreferrer" class="inline-flex items-center text-[15px] font-medium text-[#87442C] hover:opacity-75 transition
+                  space-x-1.5 mt-2.5 pt-1">
+                <span>Indicazioni</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </a>
+            </div>
+
+          </div>
+
+          <div class="md:hidden text-center pt-8 pb-2">
+            <a href="#rsvp"
+              class="inline-flex flex-col items-center text-black/55 hover:text-black transition group space-y-1">
+              <span class="text-[15px] tracking-widest font-light">Conferma presenza</span>
+              <svg class="w-4 h-4 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                  d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
       </div>
+    </div>
+
+    <div class="hidden md:block text-center relative z-10 pb-4 pt-2">
+      <a href="#rsvp"
+        class="inline-flex flex-col items-center text-black/55 hover:text-black transition group space-y-1.5">
+        <span class="text-[15px] tracking-widest font-light">Scopri di più</span>
+        <svg class="w-4 h-4 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+        </svg>
+      </a>
+    </div>
   </section>
 
-  <!-- Alloggi -->
-  <section id="alloggi"
-    class="pt-12 pb-20 sm:pt-16 sm:pb-24 px-4 bg-[#FCF4E1] border-b border-[#445332]/10 relative overflow-hidden">
+  <!-- RSVP -->
+  <section id="rsvp" class="py-24 px-4 bg-[#FCF4E1] relative overflow-hidden">
     <img src="images/watercolor-cloud.png" alt="" aria-hidden="true"
-      class="pointer-events-none select-none mix-blend-multiply absolute top-10 left-0 -translate-x-1/2 -rotate-12 scale-x-[-1] w-[420px] sm:w-[580px] lg:w-[760px] opacity-80 z-0">
+      class="pointer-events-none select-none mix-blend-multiply absolute top-10 left-0 -translate-x-1/2 rotate-[135deg] scale-x-[-1] w-[320px] sm:w-[440px] lg:w-[540px] opacity-70 z-0">
+    <img src="images/watercolor-cloud.png" alt="" aria-hidden="true"
+      class="pointer-events-none select-none mix-blend-multiply absolute bottom-0 right-0 translate-x-1/3 translate-y-1/4 rotate-45 scale-y-[-1] w-[380px] sm:w-[520px] lg:w-[700px] opacity-80 z-0">
 
-    <div class="max-w-7xl mx-auto relative z-10">
+    <div class="max-w-3xl mx-auto relative z-10">
 
-      <div class="text-center mb-8 sm:mb-10">
-        <h2 class="font-serif text-4xl sm:text-5xl md:text-6xl text-[#445332] font-normal tracking-tight">Dove
-          alloggiare</h2>
-        <div class="w-16 h-0.5 bg-[#445332]/30 mx-auto mt-4"></div>
-      </div>
+        <div class="text-center mb-8">
+          <h2 class="font-serif text-4xl sm:text-5xl md:text-6xl text-[#445332] font-normal tracking-tight">Conferma
+          presenza</h2>
+          <div class="w-16 h-0.5 bg-[#445332]/30 mx-auto mt-4"></div>
+          <p class="text-gray-600 mt-4 text-sm sm:text-base font-light max-w-xl mx-auto">
+            Ti chiediamo la cortesia di compilare il modulo qui sotto per farci sapere se sarai dei nostri e
+            permetterci di organizzare al meglio ogni dettaglio.
+          </p>
 
-      <div id="alloggi-map"
-        class="w-full h-[380px] sm:h-[580px] lg:h-[720px] rounded-2xl overflow-hidden border border-[#445332]/20 shadow-md">
-      </div>
-
-      <!-- Horizontal scrolling carousel -->
-      <div class="mt-10 relative">
-        <div id="alloggi-carousel" class="carousel-scroll flex gap-5 overflow-x-auto snap-x snap-mandatory pb-4">
+          <div class="mt-8 pt-6 border-t border-[#445332]/15 text-center max-w-2xl mx-auto">
+            <p class="text-[15px] sm:text-base text-black/75 font-light mb-5">
+              Oppure puoi contattarci chiamandoci o mandandoci un messaggio qua:
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div class="space-y-1">
+                <p class="font-serif text-xl text-[#445332] font-normal">Maria Vitali</p>
+                <a href="tel:+393884672418"
+                  class="inline-block text-[15px] sm:text-base font-medium text-[#87442C] hover:opacity-75 transition">
+                  +39 388 4672 418
+                </a>
+              </div>
+              <div class="space-y-1">
+                <p class="font-serif text-xl text-[#445332] font-normal">Miraxh Tereziu</p>
+                <a href="tel:+393427485115"
+                  class="inline-block text-[15px] sm:text-base font-medium text-[#87442C] hover:opacity-75 transition">
+                  +39 342 7485 115
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div class="flex items-center justify-center gap-3 mt-5">
-          <button type="button" onclick="scrollCarousel(-1)" aria-label="Scorri a sinistra"
-            class="w-10 h-10 rounded-full border border-[#445332]/30 text-[#445332] hover:bg-[#445332] hover:text-white transition flex items-center justify-center">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
-            </svg>
-          </button>
-          <button type="button" onclick="scrollCarousel(1)" aria-label="Scorri a destra"
-            class="w-10 h-10 rounded-full border border-[#445332]/30 text-[#445332] hover:bg-[#445332] hover:text-white transition flex items-center justify-center">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-            </svg>
-          </button>
+        <div class="bg-transparent p-1 sm:p-4 max-w-2xl mx-auto overflow-hidden">
+          <iframe
+            src="https://docs.google.com/forms/d/e/1FAIpQLSd_bzaWPSW-2knmuhTqAe7Ia1KX2y0-RtSS_VIvRjTwkVgPdg/viewform?embedded=true"
+            width="100%" height="1000" frameborder="0" marginheight="0" marginwidth="0"
+            class="w-full max-w-[640px] border-0 mx-auto block h-[980px] md:h-[1020px]">
+            Caricamento…
+          </iframe>
         </div>
-      </div>
 
-    </div>
+        <div class="text-center mt-6">
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSd_bzaWPSW-2knmuhTqAe7Ia1KX2y0-RtSS_VIvRjTwkVgPdg/viewform"
+            target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center text-[15px] text-[#445332]/80 hover:text-[#445332] transition space-x-2 font-medium">
+            <span>Non riesci a visualizzare il modulo? Clicca qui per aprirlo a schermo intero</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+          </a>
+        </div>
+
+      </div>
   </section>
 
   <!-- Regali -->
   <section id="regali" class="py-24 px-4 bg-[#445332] text-white relative">
-    <div class="max-w-4xl mx-auto relative z-10">
+    <div class="max-w-3xl mx-auto relative z-10">
 
       <div class="text-center mb-16">
         <span class="font-moontime text-3xl sm:text-4xl text-gold-light block mb-1">con il cuore</span>
@@ -392,45 +410,43 @@
     </div>
   </section>
 
-  <!-- RSVP -->
-  <section id="rsvp" class="py-24 px-4 bg-[#FCF4E1] relative overflow-hidden">
+  <!-- Alloggi -->
+  <section id="alloggi"
+    class="pt-12 pb-20 sm:pt-16 sm:pb-24 px-4 bg-[#FCF4E1] border-b border-[#445332]/10 relative overflow-hidden">
     <img src="images/watercolor-cloud.png" alt="" aria-hidden="true"
-      class="pointer-events-none select-none mix-blend-multiply absolute top-10 left-0 -translate-x-1/2 rotate-[135deg] scale-x-[-1] w-[320px] sm:w-[440px] lg:w-[540px] opacity-70 z-0">
-    <img src="images/watercolor-cloud.png" alt="" aria-hidden="true"
-      class="pointer-events-none select-none mix-blend-multiply absolute bottom-0 right-0 translate-x-1/3 translate-y-1/4 rotate-45 scale-y-[-1] w-[380px] sm:w-[520px] lg:w-[700px] opacity-80 z-0">
+      class="pointer-events-none select-none mix-blend-multiply absolute top-10 left-0 -translate-x-1/2 -rotate-12 scale-x-[-1] w-[420px] sm:w-[580px] lg:w-[760px] opacity-80 z-0">
 
-    <div class="max-w-3xl mx-auto relative z-10">
+    <div class="max-w-7xl mx-auto relative z-10">
 
-      <div class="text-center mb-12">
-        <span class="font-moontime text-3xl sm:text-4xl text-[#445332] block mb-1">vi aspettiamo</span>
-        <h2 class="font-serif text-4xl sm:text-5xl md:text-6xl text-[#445332] font-normal tracking-tight">Conferma
-          la tua presenza</h2>
+      <div class="text-center mb-8 sm:mb-10">
+        <h2 class="font-serif text-4xl sm:text-5xl md:text-6xl text-[#445332] font-normal tracking-tight">Dove
+          alloggiare</h2>
         <div class="w-16 h-0.5 bg-[#445332]/30 mx-auto mt-4"></div>
-        <p class="text-gray-600 mt-4 text-sm sm:text-base font-light max-w-xl mx-auto">
-          Ti chiediamo la cortesia di compilare il modulo qui sotto per farci sapere se sarai dei nostri e
-          permetterci di organizzare al meglio ogni dettaglio.
-        </p>
       </div>
 
-      <div class="bg-white border border-[#445332]/20 shadow-sm p-1 sm:p-4 max-w-2xl mx-auto overflow-hidden">
-        <iframe
-          src="https://docs.google.com/forms/d/e/1FAIpQLSd_bzaWPSW-2knmuhTqAe7Ia1KX2y0-RtSS_VIvRjTwkVgPdg/viewform?embedded=true"
-          width="100%" height="1000" frameborder="0" marginheight="0" marginwidth="0"
-          class="w-full max-w-[640px] border-0 mx-auto block h-[980px] md:h-[1020px]">
-          Caricamento…
-        </iframe>
+      <div id="alloggi-map"
+        class="w-full h-[380px] sm:h-[580px] lg:h-[720px] rounded-2xl overflow-hidden border border-[#445332]/20 shadow-md">
       </div>
 
-      <div class="text-center mt-6">
-        <a href="https://docs.google.com/forms/d/e/1FAIpQLSd_bzaWPSW-2knmuhTqAe7Ia1KX2y0-RtSS_VIvRjTwkVgPdg/viewform"
-          target="_blank" rel="noopener noreferrer"
-          class="inline-flex items-center text-[15px] text-[#445332]/80 hover:text-[#445332] transition space-x-2 font-medium">
-          <span>Non riesci a visualizzare il modulo? Clicca qui per aprirlo a schermo intero</span>
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-              d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-          </svg>
-        </a>
+      <!-- Horizontal scrolling carousel -->
+      <div class="mt-10 relative">
+        <div id="alloggi-carousel" class="carousel-scroll flex gap-5 overflow-x-auto snap-x snap-mandatory pb-4">
+        </div>
+
+        <div class="flex items-center justify-center gap-3 mt-5">
+          <button type="button" onclick="scrollCarousel(-1)" aria-label="Scorri a sinistra"
+            class="w-10 h-10 rounded-full border border-[#445332]/30 text-[#445332] hover:bg-[#445332] hover:text-white transition flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+          <button type="button" onclick="scrollCarousel(1)" aria-label="Scorri a destra"
+            class="w-10 h-10 rounded-full border border-[#445332]/30 text-[#445332] hover:bg-[#445332] hover:text-white transition flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
       </div>
 
     </div>
