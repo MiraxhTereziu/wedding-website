@@ -11,7 +11,7 @@
 }
 
 .hero-bg {
-  background-color: #445332;
+  background-color: #FCF4E1;
 }
 
 .glass-card {
@@ -73,22 +73,22 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background-color: #FCF4E1;
-  color: #29331e;
-  border: 1px solid rgba(41, 51, 30, 0.25);
-  border-radius: 8px;
-  padding: 6px 12px;
-  font-family: 'Fraunces', serif;
+  background-color: #445332;
+  color: #ffffff;
+  border: 1px solid #445332;
+  border-radius: 9999px;
+  padding: 6px 14px;
+  font-family: 'Poppins', sans-serif;
   font-size: 15px;
-  font-weight: 400;
+  font-weight: 500;
   cursor: pointer;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
   transition: background-color 0.2s, color 0.2s;
 }
 
 .leaflet-recenter-btn:hover {
-  background-color: #F5E9CE;
-  color: #29331e;
+  background-color: #354127;
+  color: #ffffff;
 }
 
 @media (max-width: 767px) {

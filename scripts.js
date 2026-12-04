@@ -181,9 +181,9 @@ function buildAccommodationPopup(item) {
         <h3 class="font-serif text-xl text-[#445332] font-medium leading-snug mb-1.5">${item.name}</h3>
         <p class="text-[15px] text-gray-600 font-light leading-snug mb-3">${item.address}</p>
         <a href="${item.url}" target="_blank" rel="noopener noreferrer"
-           class="w-full text-center bg-[#FCF4E1] hover:bg-[#F5E9CE] text-[#29331e] border border-[#29331e]/20 font-serif font-normal rounded-lg text-base py-2 px-3 transition flex items-center justify-center space-x-1.5">
-          <span class="text-[#29331e]">${item.cta}</span>
-          <svg class="w-3.5 h-3.5 text-[#29331e]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+           class="w-full text-center bg-[#445332] hover:bg-[#354127] text-white border border-[#445332] font-sans font-medium tracking-wide rounded-full text-sm py-2 px-3 transition flex items-center justify-center space-x-1.5">
+          <span class="text-white">${item.cta}</span>
+          <svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
           </svg>
         </a>
@@ -198,8 +198,8 @@ function buildVenuePopup(venue) {
       <span class="text-[15px] font-medium text-[#C46630] border border-[#C46630]/30 rounded-md px-2.5 py-0.5 inline-block mb-2">${venue.subtitle}</span>
       <h3 class="font-serif text-xl text-[#445332] font-medium leading-snug mb-3">${venue.name}</h3>
       <a href="${venue.url}" target="_blank" rel="noopener noreferrer"
-         class="w-full text-center bg-[#FCF4E1] hover:bg-[#F5E9CE] text-[#29331e] border border-[#29331e]/20 font-serif font-normal rounded-lg text-base py-2 px-3 transition flex items-center justify-center space-x-1.5">
-        <span class="text-[#29331e]">Apri su Google Maps</span>
+         class="w-full text-center bg-[#445332] hover:bg-[#354127] text-white border border-[#445332] font-sans font-medium tracking-wide rounded-lg text-sm py-2 px-3 transition flex items-center justify-center space-x-1.5">
+        <span class="text-white">Apri su Google Maps</span>
       </a>
     </div>
   `;
@@ -224,7 +224,7 @@ function renderCarousel() {
         </div>
       </div>
       <div class="p-5 pt-0">
-        <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-[#FCF4E1] hover:bg-[#F5E9CE] text-[#29331e] border border-[#29331e]/20 font-serif font-normal rounded-lg text-base py-2.5 px-4 transition flex items-center justify-center space-x-2">
+        <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-[#445332] hover:bg-[#354127] text-white border border-[#445332] font-sans font-medium tracking-wide rounded-full text-sm py-2.5 px-4 transition flex items-center justify-center space-x-2">
           <span>${item.cta}</span>
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
         </a>
@@ -325,17 +325,22 @@ function initAccommodationsMap() {
 function initNavbarRsvpVisibility() {
   const heroCta = document.getElementById('hero-rsvp-cta');
   const navCta = document.getElementById('nav-rsvp-cta');
-  if (!heroCta || !navCta) return;
+  const navPill = document.getElementById('navbar-pill');
+  if (!heroCta || !navCta || !navPill) return;
 
   const updateNavCta = () => {
     const isDesktop = window.innerWidth >= 768;
     const passed = isDesktop || heroCta.getBoundingClientRect().bottom <= 72;
     if (passed) {
-      navCta.classList.remove('opacity-0', 'pointer-events-none', '-translate-y-1');
-      navCta.classList.add('opacity-100', 'pointer-events-auto', 'translate-y-0');
+      navPill.classList.remove('gap-0');
+      navPill.classList.add('gap-4', 'md:gap-8');
+      navCta.classList.remove('max-w-0', 'px-0', 'border-0', 'overflow-hidden', 'opacity-0', 'pointer-events-none');
+      navCta.classList.add('max-w-[240px]', 'px-5', 'border', 'border-[#445332]', 'opacity-100', 'pointer-events-auto');
     } else {
-      navCta.classList.add('opacity-0', 'pointer-events-none', '-translate-y-1');
-      navCta.classList.remove('opacity-100', 'pointer-events-auto', 'translate-y-0');
+      navPill.classList.add('gap-0');
+      navPill.classList.remove('gap-4', 'md:gap-8');
+      navCta.classList.add('max-w-0', 'px-0', 'border-0', 'overflow-hidden', 'opacity-0', 'pointer-events-none');
+      navCta.classList.remove('max-w-[240px]', 'px-5', 'border', 'border-[#445332]', 'opacity-100', 'pointer-events-auto');
     }
   };
 
