@@ -1,3 +1,36 @@
+function addToCalendarAuto() {
+  const ua = navigator.userAgent;
+  const isIOSSafari = /iPhone|iPad|iPod/i.test(ua) && !/CriOS|FxiOS|EdgiOS/i.test(ua);
+
+  if (isIOSSafari) {
+    const icsContent = buildWeddingIcs();
+    window.location.href = 'data:text/calendar;charset=utf8,' + encodeURIComponent(icsContent);
+  } else {
+    const googleUrl = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Matrimonio+Maria+e+Miraxh&dates=20270501T091500Z/20270501T213000Z&location=Chiesa+di+San+Francesco%2C+Piazza+Nicol%C3%B2+Mauruzi%2C+Tolentino+(MC)&details=11%3A15+-+Celebrazione+del+matrimonio%0AChiesa+di+San+Francesco%2C+Piazza+Nicol%C3%B2+Mauruzi%2C+Tolentino+(MC)%0A%0A13%3A00+-+Inizio+ricevimento%0ACasolare+dei+segreti%2C+Contrada+San+Lorenzo%2C+28%2C+Treia+(MC)';
+    window.open(googleUrl, '_blank', 'noopener,noreferrer');
+  }
+}
+
+function buildWeddingIcs() {
+  return [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Maria e Miraxh//Matrimonio 2027//IT',
+    'CALSCALE:GREGORIAN',
+    'METHOD:PUBLISH',
+    'BEGIN:VEVENT',
+    'UID:matrimonio-maria-miraxh-20270501@wedding',
+    'DTSTAMP:20261204T100000Z',
+    'DTSTART:20270501T091500Z',
+    'DTEND:20270501T213000Z',
+    'SUMMARY:Matrimonio Maria e Miraxh',
+    'DESCRIPTION:11:15 - Celebrazione del matrimonio\\nChiesa di San Francesco\\, Piazza Nicolò Mauruzi\\, Tolentino (MC)\\n\\n13:00 - Inizio ricevimento\\nCasolare dei segreti\\, Contrada San Lorenzo\\, 28\\, Treia (MC)',
+    'LOCATION:Chiesa di San Francesco\\, Piazza Nicolò Mauruzi\\, Tolentino (MC)',
+    'END:VEVENT',
+    'END:VCALENDAR'
+  ].join('\r\n');
+}
+
 function copyIBAN() {
   const ibanText = document.getElementById('iban-text').innerText.trim();
   navigator.clipboard.writeText(ibanText).then(() => {
@@ -22,7 +55,7 @@ const weddingVenues = [
     subtitle: 'Cerimonia · Ore 11:15',
     lat: 43.20926,
     lng: 13.28414,
-    url: 'https://maps.google.com/?q=Chiesa+di+San+Francesco+Tolentino+MC'
+    url: 'https://maps.google.com/?q=Chiesa+di+San+Francesco+Piazza+Nicolo+Mauruzi+Tolentino+MC'
   },
   {
     name: 'Casolare dei segreti',
