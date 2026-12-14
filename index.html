@@ -126,7 +126,7 @@
 
             <p
               class="font-serif text-lg sm:text-xl md:text-2xl text-black/75 font-light leading-relaxed max-w-md mx-auto md:mx-0">
-              Siamo felici di invitarvi al nostro matrimonio
+              Siamo felici di invitarvi al nostro&nbsp;matrimonio
             </p>
 
             <div class="w-12 h-px bg-black/25 mx-auto md:mx-0"></div>
@@ -175,14 +175,23 @@
               <p class="text-[15px] sm:text-base text-black/75 font-light tracking-wide">Chiesa di San
                 Francesco</p>
               <p class="text-[15px] text-black/65 font-light">Piazza Nicolò Mauruzi, Tolentino (MC)</p>
-              <a href="https://maps.google.com/?q=Chiesa+di+San+Francesco+Piazza+Nicolo+Mauruzi+Tolentino+MC"
-                target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-[15px] font-medium text-[#87442C] hover:opacity-75 transition
-                    space-x-1.5 mt-2.5 pt-1">
-                <span>Indicazioni</span>
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                </svg>
-              </a>
+              <div class="flex flex-wrap items-center justify-center md:justify-start gap-x-5 gap-y-2 mt-2.5 pt-1">
+                <a href="https://maps.google.com/?q=Chiesa+di+San+Francesco+Piazza+Nicolo+Mauruzi+Tolentino+MC"
+                  target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center text-[15px] font-medium text-[#87442C] hover:opacity-75 transition space-x-1.5">
+                  <span>Indicazioni</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                  </svg>
+                </a>
+                <button type="button" onclick="openParkingModal()"
+                  class="inline-flex items-center text-[15px] font-medium text-[#445332] hover:opacity-75 transition space-x-1.5">
+                  <span>Parcheggi</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                  </svg>
+                </button>
+              </div>
             </div>
 
             <div class="w-full space-y-1">
@@ -244,13 +253,12 @@
             presenza</h2>
           <div class="w-16 h-0.5 bg-[#445332]/30 mx-auto mt-4"></div>
           <p class="text-gray-600 mt-4 text-sm sm:text-base font-light max-w-xl mx-auto">
-            Ti chiediamo la cortesia di compilare il modulo qui sotto per farci sapere se sarai dei nostri e
-            permetterci di organizzare al meglio ogni dettaglio.
+            Compila il modulo qui sotto e facci sapere se sarai dei nostri
           </p>
 
           <div class="mt-8 pt-6 border-t border-[#445332]/15 text-center max-w-2xl mx-auto">
             <p class="text-[15px] sm:text-base text-black/75 font-light mb-5">
-              Oppure puoi contattarci chiamandoci o mandandoci un messaggio qua:
+              Oppure chiamaci o mandaci un messaggio
             </p>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div class="space-y-1">
@@ -280,18 +288,6 @@
           </iframe>
         </div>
 
-        <div class="text-center mt-3">
-          <a href="https://docs.google.com/forms/d/e/1FAIpQLSd_bzaWPSW-2knmuhTqAe7Ia1KX2y0-RtSS_VIvRjTwkVgPdg/viewform"
-            target="_blank" rel="noopener noreferrer"
-            class="inline-flex items-center text-[15px] text-[#445332]/80 hover:text-[#445332] transition space-x-2 font-medium">
-            <span>Non riesci a visualizzare il modulo? Clicca qui per aprirlo a schermo intero</span>
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-            </svg>
-          </a>
-        </div>
-
       </div>
   </section>
 
@@ -306,19 +302,21 @@
         <p class="text-white/85 mt-4 text-sm sm:text-base font-light max-w-xl mx-auto leading-relaxed">
           Il regalo migliore che potete farci è senza dubbio condividere con noi questa giornata speciale.
         </p>
+        <p class="text-white/85 mt-6 text-sm sm:text-base font-light max-w-xl mx-auto leading-relaxed">
+          Se avete il desiderio di donarci qualcosa, ecco un paio di idee che nascono da nostri bisogni concreti.
+        </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
 
         <div class="bg-white text-black rounded-2xl p-7 sm:p-8 flex flex-col justify-between border border-black/10 shadow-sm">
           <div>
-            <h3 class="font-serif text-2xl sm:text-3xl text-[#445332] font-normal">Conto condiviso</h3>
-            <p class="text-[15px] text-black/60 font-light mt-1">Bonifico bancario</p>
+            <h3 class="font-serif text-2xl sm:text-3xl text-[#445332] font-normal">L'inizio della nostra vita insieme</h3>
+            <p class="text-[15px] text-black/60 font-light mt-1">Casa e spese</p>
 
             <p class="text-[15px] text-black/75 font-light leading-relaxed my-4">
-              Se avete il desiderio di donarci qualcosa, condividiamo con voi che inizieremo la nostra vita insieme
-              nella bella città di <strong>Torino</strong>. Le spese saranno tante e qualsiasi aiuto sarà accolto con
-              immensa gratitudine!
+              Dopo le nozze ci sposteremo nella bella <strong>Torino</strong>. Le spese saranno tante e qualsiasi aiuto
+              sarà accolto con immensa gratitudine! ❤️
             </p>
 
             <div class="space-y-4 my-4 bg-[#FCF4E1]/60 rounded-xl p-4 border border-[#445332]/10">
@@ -377,7 +375,7 @@
 
   <!-- Alloggi -->
   <section id="alloggi"
-    class="pt-12 pb-20 sm:pt-16 sm:pb-24 px-4 bg-[#FCF4E1] border-b border-[#445332]/10 relative overflow-hidden">
+    class="pt-12 pb-32 sm:pt-16 sm:pb-40 px-4 bg-[#FCF4E1] border-b border-[#445332]/10 relative overflow-hidden">
     <img src="images/watercolor-cloud.png" alt="" aria-hidden="true"
       class="pointer-events-none select-none mix-blend-multiply absolute top-10 left-0 -translate-x-1/2 -rotate-12 scale-x-[-1] w-[420px] sm:w-[580px] lg:w-[760px] opacity-80 z-0">
 
@@ -389,8 +387,10 @@
         <div class="w-16 h-0.5 bg-[#445332]/30 mx-auto mt-4"></div>
       </div>
 
-      <div id="alloggi-map"
-        class="w-full h-[380px] sm:h-[580px] lg:h-[720px] rounded-2xl overflow-hidden border border-[#445332]/20 shadow-md">
+      <div class="md:px-10 lg:px-24">
+        <div id="alloggi-map"
+          class="w-full h-[380px] sm:h-[580px] lg:h-[720px] rounded-2xl overflow-hidden border border-[#445332]/20 shadow-md">
+        </div>
       </div>
 
       <!-- Horizontal scrolling carousel -->
@@ -418,8 +418,13 @@
   </section>
 
   <!-- Footer -->
-  <footer class="bg-[#445332] text-white py-20 px-4 border-t border-white/10 text-center relative">
-    <div class="max-w-4xl mx-auto space-y-6">
+  <footer class="bg-[#445332] text-white pt-32 pb-20 sm:py-20 px-4 border-t border-white/10 text-center relative">
+    <img src="images/maria-sitting.png" alt="Maria"
+      class="pointer-events-none select-none absolute top-0 -translate-y-[52%] left-5 sm:left-12 md:left-[12%] lg:left-[18%] xl:left-[22%] h-[215px] sm:h-[280px] md:h-[330px] lg:h-[360px] w-auto z-20 drop-shadow-[0_6px_10px_rgba(0,0,0,0.22)]">
+    <img src="images/miraxh-sitting.png" alt="Miraxh"
+      class="pointer-events-none select-none absolute top-0 -translate-y-[47%] right-5 sm:right-12 md:right-[12%] lg:right-[18%] xl:right-[22%] h-[200px] sm:h-[260px] md:h-[305px] lg:h-[335px] w-auto z-20 drop-shadow-[0_6px_10px_rgba(0,0,0,0.22)]">
+
+    <div class="max-w-4xl mx-auto space-y-6 relative z-10">
 
       <div class="flex items-center justify-center space-x-2 text-white opacity-90">
         <span class="font-serif text-2xl font-light">M</span>
@@ -437,6 +442,34 @@
 
     </div>
   </footer>
+
+  <!-- Parking Overlay -->
+  <div id="parking-modal" role="dialog" aria-modal="true" aria-labelledby="parking-modal-title"
+    class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4"
+    onclick="handleParkingBackdropClick(event)">
+    <div class="bg-[#FCF4E1] text-black rounded-2xl border border-[#445332]/20 shadow-2xl max-w-xl w-full max-h-[85vh] flex flex-col overflow-hidden">
+      <div class="p-6 pb-4 border-b border-[#445332]/15 flex items-start justify-between gap-4">
+        <div>
+          <h3 id="parking-modal-title" class="font-serif text-2xl sm:text-3xl text-[#445332] font-normal">Dove parcheggiare</h3>
+          <p class="text-[14px] text-black/65 font-light mt-1">Nei pressi della Chiesa di San Francesco (Piazza Nicolò Mauruzi)</p>
+        </div>
+        <button type="button" onclick="closeParkingModal()" aria-label="Chiudi"
+          class="w-8 h-8 rounded-full border border-[#445332]/25 text-[#445332] hover:bg-[#445332] hover:text-white transition flex items-center justify-center shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="px-6 pt-4">
+        <div class="bg-[#445332] text-white rounded-xl px-4 py-3 text-[14px] font-light leading-snug">
+          <strong class="font-medium">Nota:</strong> il 1° maggio è festivo, quindi i parcheggi (incluse le strisce blu) non si pagano!
+        </div>
+      </div>
+
+      <div id="parking-list" class="p-6 pt-4 overflow-y-auto space-y-3"></div>
+    </div>
+  </div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="scripts.js"></script>

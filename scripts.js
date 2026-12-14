@@ -70,14 +70,14 @@ const accommodations = [
   {
     name: 'Casa Polly - DH Villas',
     type: 'Hotel 4 stelle',
-    address: 'Pollenza (MC)',
+    address: 'Contrada Morazzano, 72 — Pollenza (MC)',
     category: 'ricevimento',
     categoryLabel: 'Ricevimento',
     lat: 43.26777,
     lng: 13.34779,
     image: 'images/alloggi/casa-polly.jpg',
-    url: 'https://dhvillas.com/property/175-casa-polly-6/',
-    cta: 'Visita il sito'
+    mapsUrl: 'https://maps.google.com/?q=Casa+Polly+Contrada+Morazzano+72+Pollenza+MC',
+    bookingUrl: 'https://www.booking.com/hotel/it/casa-polly-6.it.html'
   },
   {
     name: 'Agriturismo Pascucci',
@@ -88,8 +88,8 @@ const accommodations = [
     lat: 43.19146,
     lng: 13.27949,
     image: 'images/alloggi/pascucci.jpg',
-    url: 'https://www.agriturismopascucci.it/en/home/',
-    cta: 'Visita il sito'
+    mapsUrl: 'https://maps.google.com/?q=Agriturismo+Pascucci+Contrada+Pianibianchi+54%2FA+Tolentino+MC',
+    bookingUrl: 'https://www.booking.com/hotel/it/agriturismo-pascucci.it.html'
   },
   {
     name: 'Oltremodo B&B',
@@ -100,8 +100,8 @@ const accommodations = [
     lat: 43.20500,
     lng: 13.28250,
     image: 'images/alloggi/oltremodo.jpg',
-    url: 'https://www.stayoltremodo.it/',
-    cta: 'Visita il sito'
+    mapsUrl: 'https://maps.google.com/?q=Oltremodo+B%26B+Contrada+Pianibianchi+11+Tolentino+MC',
+    bookingUrl: 'https://www.booking.com/hotel/it/oltremodo-bed-and-breakfast.it.html'
   },
   {
     name: 'Angelina Urban Lodge',
@@ -112,8 +112,8 @@ const accommodations = [
     lat: 43.21014,
     lng: 13.28480,
     image: 'images/alloggi/angelina.jpg',
-    url: 'https://www.angelina.it/urbanlodge/en/',
-    cta: 'Visita il sito'
+    mapsUrl: 'https://maps.google.com/?q=Angelina+Urban+Lodge+Via+della+Pace+36+Tolentino+MC',
+    bookingUrl: 'https://www.booking.com/hotel/it/angelina-urban-lodge.it.html'
   },
   {
     name: 'Il Roccolo Di Valcerasa',
@@ -124,8 +124,8 @@ const accommodations = [
     lat: 43.29188,
     lng: 13.31215,
     image: 'images/alloggi/roccolo.jpg',
-    url: 'https://www.countryhouseilroccolo.it/',
-    cta: 'Visita il sito'
+    mapsUrl: 'https://maps.google.com/?q=Il+Roccolo+Di+Valcerasa+Contrada+Valcerasa+60+Treia+MC',
+    bookingUrl: 'https://www.booking.com/hotel/it/il-roccolo-di-valcerasa.it.html'
   },
   {
     name: 'B&B Ardea',
@@ -136,8 +136,8 @@ const accommodations = [
     lat: 43.21146,
     lng: 13.28096,
     image: 'images/alloggi/ardea.jpg',
-    url: 'https://maps.app.goo.gl/vxFQ6WvY64TZwNjP8',
-    cta: 'Vedi su Google Maps'
+    mapsUrl: 'https://maps.app.goo.gl/vxFQ6WvY64TZwNjP8',
+    bookingUrl: 'https://www.booking.com/hotel/it/ardea-bed-amp-breakfast.it.html'
   },
   {
     name: 'Il Villino',
@@ -148,8 +148,7 @@ const accommodations = [
     lat: 43.31704,
     lng: 13.28254,
     image: 'images/alloggi/villino.jpg',
-    url: 'https://www.ilvillinoristorante.it/',
-    cta: 'Visita il sito'
+    mapsUrl: 'https://maps.google.com/?q=Il+Villino+Contrada+San+Carlo+29+Treia+MC'
   },
   {
     name: 'OH! Hostel San Lorenzo',
@@ -160,8 +159,8 @@ const accommodations = [
     lat: 43.31625,
     lng: 13.24490,
     image: 'images/alloggi/oh-hostel.jpg',
-    url: 'https://ohsanlorenzo.it/',
-    cta: 'Visita il sito'
+    mapsUrl: 'https://maps.app.goo.gl/a34h2AY92APjH2988',
+    bookingUrl: 'https://www.booking.com/hotel/it/oh-outdoor-hostel-san-lorenzo.it.html'
   },
   {
     name: 'Interno Marche',
@@ -172,8 +171,8 @@ const accommodations = [
     lat: 43.21108,
     lng: 13.28653,
     image: 'images/alloggi/interno-marche.jpg',
-    url: 'https://internomarche.it/',
-    cta: 'Visita il sito'
+    mapsUrl: 'https://maps.google.com/?q=Interno+Marche+Viale+Cesare+Battisti+15+Tolentino+MC',
+    bookingUrl: 'https://www.booking.com/hotel/it/interno-marche-design-experience.it.html'
   }
 ];
 
@@ -201,6 +200,33 @@ function createPinIcon(isVenue) {
   });
 }
 
+function buildAccommodationActions(item, isPopup) {
+  const sizeClass = isPopup ? 'text-[13px] py-2 px-2.5' : 'text-sm py-2.5 px-3';
+  const links = [];
+
+  if (item.bookingUrl) {
+    links.push(`
+      <a href="${item.bookingUrl}" target="_blank" rel="noopener noreferrer"
+         class="w-full text-center bg-[#445332] hover:bg-[#354127] !text-white border border-[#445332] font-sans font-medium tracking-wide rounded-full transition flex items-center justify-center whitespace-nowrap ${sizeClass}">
+        <span class="text-white">Booking</span>
+      </a>
+    `);
+  }
+
+  if (item.mapsUrl) {
+    links.push(`
+      <a href="${item.mapsUrl}" target="_blank" rel="noopener noreferrer"
+         class="w-full text-center bg-[#FFFFFF] hover:bg-[#F9F8F4] !text-[#87442C] border border-[#87442C]/25 font-sans font-medium tracking-wide rounded-full transition flex items-center justify-center whitespace-nowrap ${sizeClass}">
+        <span class="text-[#87442C]">Google Maps</span>
+      </a>
+    `);
+  }
+
+  const gridCols = links.length > 1 ? 'grid-cols-2' : 'grid-cols-1';
+  const gapClass = isPopup ? 'gap-2' : 'gap-2.5';
+  return `<div class="grid ${gridCols} ${gapClass}">${links.join('')}</div>`;
+}
+
 function buildAccommodationPopup(item) {
   return `
     <div class="font-sans">
@@ -213,13 +239,7 @@ function buildAccommodationPopup(item) {
         </div>
         <h3 class="font-serif text-xl text-[#445332] font-medium leading-snug mb-1.5">${item.name}</h3>
         <p class="text-[15px] text-gray-600 font-light leading-snug mb-3">${item.address}</p>
-        <a href="${item.url}" target="_blank" rel="noopener noreferrer"
-           class="w-full text-center bg-[#445332] hover:bg-[#354127] text-white border border-[#445332] font-sans font-medium tracking-wide rounded-full text-sm py-2 px-3 transition flex items-center justify-center space-x-1.5">
-          <span class="text-white">${item.cta}</span>
-          <svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
-          </svg>
-        </a>
+        ${buildAccommodationActions(item, true)}
       </div>
     </div>
   `;
@@ -257,10 +277,7 @@ function renderCarousel() {
         </div>
       </div>
       <div class="p-5 pt-0">
-        <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-[#445332] hover:bg-[#354127] text-white border border-[#445332] font-sans font-medium tracking-wide rounded-full text-sm py-2.5 px-4 transition flex items-center justify-center space-x-2">
-          <span>${item.cta}</span>
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-        </a>
+        ${buildAccommodationActions(item, false)}
       </div>
     </div>
   `).join('');
@@ -382,7 +399,97 @@ function initNavbarRsvpVisibility() {
   updateNavCta();
 }
 
+const churchParkings = [
+  {
+    name: 'Piazza Nicolò Mauruzi',
+    distance: 'Davanti alla chiesa (~50 m · 1 min a piedi)',
+    mapsUrl: 'https://maps.google.com/?q=Piazza+Nicolo+Mauruzi+Tolentino+MC'
+  },
+  {
+    name: 'Piazza Martiri di Montalto',
+    distance: '~140 m · 2 min a piedi',
+    mapsUrl: 'https://maps.google.com/?q=Piazza+Martiri+di+Montalto+Tolentino+MC'
+  },
+  {
+    name: 'Piazze Marcorelli – Mazzini',
+    distance: '~170 m · 2 min a piedi',
+    mapsUrl: 'https://maps.google.com/?q=Piazza+Giuseppe+Mazzini+Tolentino+MC'
+  },
+  {
+    name: 'Parcheggio Viale Fabio Filzi',
+    distance: '~250 m · 3 min a piedi',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=43.207729,13.282709'
+  },
+  {
+    name: 'Piazza San Vincenzo Maria Strambi',
+    distance: '~260 m · 3 min a piedi',
+    mapsUrl: 'https://goo.gl/maps/s9ReU6G2huKKxbPt5'
+  },
+  {
+    name: 'Piazza dell\'Unità',
+    distance: '~300 m · 4 min a piedi',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=43.21164,13.28498'
+  },
+  {
+    name: 'Parcheggio Multipiano Foro Boario',
+    distance: '~450 m · 5 min a piedi',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=43.207154,13.287396'
+  },
+  {
+    name: 'Parcheggio Area "Formaggino" (Via Flaminia)',
+    distance: '~500 m · 6 min a piedi',
+    mapsUrl: 'https://maps.app.goo.gl/Pn5vHJq4SHDjPwD76'
+  }
+];
+
+function renderParkingList() {
+  const listEl = document.getElementById('parking-list');
+  if (!listEl) return;
+
+  listEl.innerHTML = churchParkings.map(parking => `
+    <div class="bg-[#F9F8F4] border border-[#445332]/15 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div>
+        <h4 class="font-serif text-lg text-[#445332] font-medium leading-snug">${parking.name}</h4>
+        <p class="text-[14px] text-gray-600 font-light mt-0.5">${parking.distance}</p>
+      </div>
+      <a href="${parking.mapsUrl}" target="_blank" rel="noopener noreferrer"
+         class="inline-flex items-center justify-center bg-[#FFFFFF] hover:bg-[#F9F8F4] text-[#87442C] border border-[#87442C]/25 font-sans text-[13px] font-medium tracking-wide rounded-full px-4 py-2 whitespace-nowrap transition shrink-0">
+        Google Maps
+      </a>
+    </div>
+  `).join('');
+}
+
+function openParkingModal() {
+  const modal = document.getElementById('parking-modal');
+  if (!modal) return;
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeParkingModal() {
+  const modal = document.getElementById('parking-modal');
+  if (!modal) return;
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+  document.body.style.overflow = '';
+}
+
+function handleParkingBackdropClick(event) {
+  if (event.target && event.target.id === 'parking-modal') {
+    closeParkingModal();
+  }
+}
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') {
+    closeParkingModal();
+  }
+});
+
 document.addEventListener('DOMContentLoaded', () => {
+  renderParkingList();
   initAccommodationsMap();
   initNavbarRsvpVisibility();
 });
