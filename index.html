@@ -86,7 +86,7 @@
       </nav>
 
       <a id="nav-rsvp-cta" href="#rsvp"
-        class="bg-[#445332] hover:bg-[#354127] text-white font-sans text-sm font-medium tracking-wide rounded-full py-2 whitespace-nowrap transition-all duration-300 max-w-0 px-0 border-0 overflow-hidden opacity-0 pointer-events-none md:max-w-[240px] md:px-5 md:border md:border-[#445332] md:opacity-100 md:pointer-events-auto">
+        class="bg-[#445332] hover:bg-[#354127] text-white font-sans text-sm font-medium tracking-wide rounded-full py-2.5 md:py-2 whitespace-nowrap transition-all duration-300 max-w-0 px-0 border-0 overflow-hidden opacity-0 pointer-events-none md:max-w-[240px] md:px-5 md:border md:border-[#445332] md:opacity-100 md:pointer-events-auto">
         Conferma presenza
       </a>
     </div>
@@ -138,13 +138,13 @@
                 &nbsp;·&nbsp; Ore 11:15</p>
             </div>
 
-            <div class="pt-3 flex flex-wrap items-center justify-center md:justify-start gap-3">
+            <div class="pt-3 grid grid-cols-1 sm:grid-cols-2 gap-3 w-full max-w-xs sm:max-w-lg mx-auto md:mx-0">
               <a id="hero-rsvp-cta" href="#rsvp"
-                class="inline-block bg-[#445332] hover:bg-[#354127] text-white font-sans text-sm sm:text-base font-medium tracking-wide rounded-full px-7 py-2.5 transition border border-[#445332]">
+                class="w-full text-center bg-[#445332] hover:bg-[#354127] text-white font-sans text-sm sm:text-base font-medium tracking-wide rounded-full px-6 py-3.5 sm:py-2.5 transition border border-[#445332] whitespace-nowrap">
                 Conferma presenza
               </a>
               <button type="button" onclick="addToCalendarAuto()"
-                class="inline-block bg-[#FFFFFF] hover:bg-[#F9F8F4] text-[#87442C] font-sans text-sm sm:text-base font-medium tracking-wide rounded-full px-6 py-2.5 transition border border-[#87442C]/25">
+                class="w-full text-center bg-[#FFFFFF] hover:bg-[#F9F8F4] text-[#87442C] font-sans text-sm sm:text-base font-medium tracking-wide rounded-full px-6 py-3.5 sm:py-2.5 transition border border-[#87442C]/25 whitespace-nowrap">
                 Aggiungi al calendario
               </button>
             </div>
@@ -178,14 +178,14 @@
               <div class="flex flex-wrap items-center justify-center md:justify-start gap-x-5 gap-y-2 mt-2.5 pt-1">
                 <a href="https://maps.google.com/?q=Chiesa+di+San+Francesco+Piazza+Nicolo+Mauruzi+Tolentino+MC"
                   target="_blank" rel="noopener noreferrer"
-                  class="inline-flex items-center text-[15px] font-medium text-[#87442C] hover:opacity-75 transition space-x-1.5">
+                  class="inline-flex items-center text-[15px] font-medium text-[#87442C] hover:opacity-75 transition space-x-1.5 py-1.5 sm:py-0">
                   <span>Indicazioni</span>
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                   </svg>
                 </a>
                 <button type="button" onclick="openParkingModal()"
-                  class="inline-flex items-center text-[15px] font-medium text-[#445332] hover:opacity-75 transition space-x-1.5">
+                  class="inline-flex items-center text-[15px] font-medium text-[#445332] hover:opacity-75 transition space-x-1.5 py-1.5 sm:py-0">
                   <span>Parcheggi</span>
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
@@ -203,7 +203,7 @@
               <p class="text-[15px] text-black/65 font-light">Contrada San Lorenzo, 28 — Treia (MC)</p>
               <a href="https://maps.google.com/?q=Casolare+dei+Segreti+Contrada+San+Lorenzo+28+Treia+MC" target="_blank"
                 rel="noopener noreferrer" class="inline-flex items-center text-[15px] font-medium text-[#87442C] hover:opacity-75 transition
-                  space-x-1.5 mt-2.5 pt-1">
+                  space-x-1.5 mt-2.5 py-1.5 sm:py-0 sm:pt-1">
                 <span>Indicazioni</span>
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
@@ -311,7 +311,7 @@
 
         <div class="bg-white text-black rounded-2xl p-7 sm:p-8 flex flex-col justify-between border border-black/10 shadow-sm">
           <div>
-            <h3 class="font-serif text-2xl sm:text-3xl text-[#445332] font-normal">L'inizio della nostra vita insieme</h3>
+            <h3 class="font-serif text-2xl sm:text-3xl text-[#445332] font-normal">L'inizio della nostra vita&nbsp;insieme</h3>
             <p class="text-[15px] text-black/60 font-light mt-1">Casa e spese</p>
 
             <p class="text-[15px] text-black/75 font-light leading-relaxed my-4">
@@ -336,7 +336,7 @@
             <p id="copy-feedback" class="text-center text-[15px] text-[#445332] mb-2 opacity-0 transition-opacity">
               Iban copiato negli appunti!</p>
             <button onclick="copyIBAN()" id="copy-btn"
-              class="w-full bg-[#445332] hover:bg-[#354127] text-white font-sans font-medium text-sm tracking-wide rounded-full py-2.5 px-4 transition flex items-center justify-center">
+              class="w-full bg-[#445332] hover:bg-[#354127] text-white font-sans font-medium text-sm tracking-wide rounded-full py-3.5 sm:py-2.5 px-4 transition flex items-center justify-center">
               <span id="copy-text">Copia Iban</span>
             </button>
           </div>
@@ -363,7 +363,7 @@
           <div class="mt-4">
             <a href="https://wa.me/?text=Ciao%20Ester,%20vorrei%20informazioni%20per%20contribuire%20alla%20luna%20di%20miele%20in%20Vietnam%20di%20Maria%20e%20Miraxh!"
               target="_blank"
-              class="w-full bg-[#445332] hover:bg-[#354127] text-white font-sans font-medium text-sm tracking-wide rounded-full py-2.5 px-4 transition flex items-center justify-center">
+              class="w-full bg-[#445332] hover:bg-[#354127] text-white font-sans font-medium text-sm tracking-wide rounded-full py-3.5 sm:py-2.5 px-4 transition flex items-center justify-center">
               <span>Contatta agenzia viaggi</span>
             </a>
           </div>
@@ -391,26 +391,26 @@
         <div id="alloggi-map"
           class="w-full h-[380px] sm:h-[580px] lg:h-[720px] rounded-2xl overflow-hidden border border-[#445332]/20 shadow-md">
         </div>
-      </div>
 
-      <!-- Horizontal scrolling carousel -->
-      <div class="mt-10 relative">
-        <div id="alloggi-carousel" class="carousel-scroll flex gap-5 overflow-x-auto snap-x snap-mandatory pb-4">
-        </div>
+        <!-- Horizontal scrolling carousel -->
+        <div class="mt-10 relative">
+          <div id="alloggi-carousel" class="carousel-scroll flex gap-5 overflow-x-auto snap-x snap-mandatory pb-4">
+          </div>
 
-        <div class="flex items-center justify-center gap-3 mt-5">
-          <button type="button" onclick="scrollCarousel(-1)" aria-label="Scorri a sinistra"
-            class="w-10 h-10 rounded-full border border-[#445332]/30 text-[#445332] hover:bg-[#445332] hover:text-white transition flex items-center justify-center">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
-            </svg>
-          </button>
-          <button type="button" onclick="scrollCarousel(1)" aria-label="Scorri a destra"
-            class="w-10 h-10 rounded-full border border-[#445332]/30 text-[#445332] hover:bg-[#445332] hover:text-white transition flex items-center justify-center">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-            </svg>
-          </button>
+          <div class="flex items-center justify-center gap-3 mt-5">
+            <button type="button" onclick="scrollCarousel(-1)" aria-label="Scorri a sinistra"
+              class="w-11 h-11 sm:w-10 sm:h-10 rounded-full border border-[#445332]/30 text-[#445332] hover:bg-[#445332] hover:text-white transition flex items-center justify-center">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+            <button type="button" onclick="scrollCarousel(1)" aria-label="Scorri a destra"
+              class="w-11 h-11 sm:w-10 sm:h-10 rounded-full border border-[#445332]/30 text-[#445332] hover:bg-[#445332] hover:text-white transition flex items-center justify-center">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -445,29 +445,29 @@
 
   <!-- Parking Overlay -->
   <div id="parking-modal" role="dialog" aria-modal="true" aria-labelledby="parking-modal-title"
-    class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4"
+    class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/50 backdrop-blur-sm px-6 py-10 sm:p-8"
     onclick="handleParkingBackdropClick(event)">
-    <div class="bg-[#FCF4E1] text-black rounded-2xl border border-[#445332]/20 shadow-2xl max-w-xl w-full max-h-[85vh] flex flex-col overflow-hidden">
-      <div class="p-6 pb-4 border-b border-[#445332]/15 flex items-start justify-between gap-4">
+    <div class="bg-[#FCF4E1] text-black rounded-2xl border border-[#445332]/20 shadow-2xl max-w-xl w-full max-h-[80vh] sm:max-h-[85vh] flex flex-col overflow-hidden">
+      <div class="px-6 pt-6 pb-5 border-b border-[#445332]/15 flex items-start justify-between gap-4">
         <div>
           <h3 id="parking-modal-title" class="font-serif text-2xl sm:text-3xl text-[#445332] font-normal">Dove parcheggiare</h3>
           <p class="text-[14px] text-black/65 font-light mt-1">Nei pressi della Chiesa di San Francesco (Piazza Nicolò Mauruzi)</p>
         </div>
         <button type="button" onclick="closeParkingModal()" aria-label="Chiudi"
-          class="w-8 h-8 rounded-full border border-[#445332]/25 text-[#445332] hover:bg-[#445332] hover:text-white transition flex items-center justify-center shrink-0">
+          class="w-10 h-10 sm:w-8 sm:h-8 rounded-full border border-[#445332]/25 text-[#445332] hover:bg-[#445332] hover:text-white transition flex items-center justify-center shrink-0">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
 
-      <div class="px-6 pt-4">
-        <div class="bg-[#445332] text-white rounded-xl px-4 py-3 text-[14px] font-light leading-snug">
+      <div class="px-6 pt-5">
+        <div class="bg-[#445332] text-white rounded-xl px-4 py-3.5 text-[14px] font-light leading-snug">
           <strong class="font-medium">Nota:</strong> il 1° maggio è festivo, quindi i parcheggi (incluse le strisce blu) non si pagano!
         </div>
       </div>
 
-      <div id="parking-list" class="p-6 pt-4 overflow-y-auto space-y-3"></div>
+      <div id="parking-list" class="px-6 pt-5 pb-7 overflow-y-auto space-y-3.5"></div>
     </div>
   </div>
 

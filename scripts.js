@@ -1,10 +1,14 @@
 function addToCalendarAuto() {
   const ua = navigator.userAgent;
-  const isIOSSafari = /iPhone|iPad|iPod/i.test(ua) && !/CriOS|FxiOS|EdgiOS/i.test(ua);
+  const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
-  if (isIOSSafari) {
-    const icsContent = buildWeddingIcs();
-    window.location.href = 'data:text/calendar;charset=utf8,' + encodeURIComponent(icsContent);
+  if (isIOS) {
+    if (window.location.protocol === 'file:') {
+      const blob = new Blob([buildWeddingIcs()], { type: 'text/calendar;charset=utf-8' });
+      window.location.href = URL.createObjectURL(blob);
+    } else {
+      window.location.href = 'matrimonio-maria-miraxh.ics';
+    }
   } else {
     const googleUrl = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Matrimonio+Maria+e+Miraxh&dates=20270501T091500Z/20270501T213000Z&location=Chiesa+di+San+Francesco%2C+Piazza+Nicol%C3%B2+Mauruzi%2C+Tolentino+(MC)&details=11%3A15+-+Celebrazione+del+matrimonio%0AChiesa+di+San+Francesco%2C+Piazza+Nicol%C3%B2+Mauruzi%2C+Tolentino+(MC)%0A%0A13%3A00+-+Inizio+ricevimento%0ACasolare+dei+segreti%2C+Contrada+San+Lorenzo%2C+28%2C+Treia+(MC)';
     window.open(googleUrl, '_blank', 'noopener,noreferrer');
@@ -201,7 +205,7 @@ function createPinIcon(isVenue) {
 }
 
 function buildAccommodationActions(item, isPopup) {
-  const sizeClass = isPopup ? 'text-[13px] py-2 px-2.5' : 'text-sm py-2.5 px-3';
+  const sizeClass = isPopup ? 'text-[13px] py-2.5 sm:py-2 px-2.5' : 'text-sm py-3.5 sm:py-2.5 px-3';
   const links = [];
 
   if (item.bookingUrl) {
@@ -251,7 +255,7 @@ function buildVenuePopup(venue) {
       <span class="text-[15px] font-medium text-[#C46630] border border-[#C46630]/30 rounded-md px-2.5 py-0.5 inline-block mb-2">${venue.subtitle}</span>
       <h3 class="font-serif text-xl text-[#445332] font-medium leading-snug mb-3">${venue.name}</h3>
       <a href="${venue.url}" target="_blank" rel="noopener noreferrer"
-         class="w-full text-center bg-[#445332] hover:bg-[#354127] text-white border border-[#445332] font-sans font-medium tracking-wide rounded-lg text-sm py-2 px-3 transition flex items-center justify-center space-x-1.5">
+         class="w-full text-center bg-[#445332] hover:bg-[#354127] text-white border border-[#445332] font-sans font-medium tracking-wide rounded-lg text-sm py-2.5 sm:py-2 px-3 transition flex items-center justify-center space-x-1.5">
         <span class="text-white">Apri su Google Maps</span>
       </a>
     </div>
@@ -453,7 +457,7 @@ function renderParkingList() {
         <p class="text-[14px] text-gray-600 font-light mt-0.5">${parking.distance}</p>
       </div>
       <a href="${parking.mapsUrl}" target="_blank" rel="noopener noreferrer"
-         class="inline-flex items-center justify-center bg-[#FFFFFF] hover:bg-[#F9F8F4] text-[#87442C] border border-[#87442C]/25 font-sans text-[13px] font-medium tracking-wide rounded-full px-4 py-2 whitespace-nowrap transition shrink-0">
+         class="inline-flex items-center justify-center bg-[#FFFFFF] hover:bg-[#F9F8F4] text-[#87442C] border border-[#87442C]/25 font-sans text-[13px] font-medium tracking-wide rounded-full px-4 py-3 sm:py-2 whitespace-nowrap transition shrink-0">
         Google Maps
       </a>
     </div>
