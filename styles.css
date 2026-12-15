@@ -14,6 +14,34 @@
   background-color: #FCF4E1;
 }
 
+/* fffuel.co/nnnoise-style SVG grain texture */
+.aurora-bg,
+.aurora-bg-dark {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.aurora-bg::after,
+.aurora-bg-dark::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url("images/nnnoise.svg");
+  background-repeat: repeat;
+  background-size: 250px 250px;
+  opacity: 0.16;
+  mix-blend-mode: multiply;
+}
+
+.aurora-bg-dark::after {
+  opacity: 0.24;
+  mix-blend-mode: soft-light;
+}
+
+
 .glass-card {
   background: rgba(255, 255, 255, 0.05);
   backdrop-filter: blur(8px);

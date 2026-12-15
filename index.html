@@ -16,6 +16,9 @@
     href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400;1,9..144,600&family=Poppins:wght@300;400;500;600;700&display=swap"
     rel="stylesheet">
 
+  <!-- Phosphor Icons -->
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+
   <!-- Tailwind CSS CDN + Config (must stay inline) -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -67,7 +70,7 @@
 <body class="bg-[#FCF4E1] text-gray-800 font-sans antialiased selection:bg-gold selection:text-[#445332]">
 
   <!-- Navbar -->
-  <header class="fixed top-3 sm:top-4 left-0 right-0 z-50 px-4 flex justify-center pointer-events-none">
+  <header class="fixed top-3 sm:top-4 left-0 right-0 z-50 px-4 flex justify-center items-center md:gap-3 pointer-events-none">
     <div id="navbar-pill" class="pointer-events-auto bg-[#FCF4E1]/35 backdrop-blur-sm border border-black/10 rounded-full shadow-lg
       shadow-black/5 p-3.5 flex items-center gap-0 md:gap-8 text-black transition-all duration-300">
       <a href="#hero" class="flex items-center space-x-2 text-black hover:text-[#445332] transition shrink-0 px-2">
@@ -81,20 +84,85 @@
       </a>
 
       <nav class="hidden md:flex items-center gap-6 text-[15px] tracking-wide font-medium text-black/80">
-        <a href="#regali" class="hover:text-[#445332] transition">Regalo</a>
-        <a href="#alloggi" class="hover:text-[#445332] transition">Alloggi</a>
+        <a href="#regali" data-i18n="navGifts" class="hover:text-[#445332] transition">Regalo</a>
+        <a href="#alloggi" data-i18n="navStays" class="hover:text-[#445332] transition">Alloggi</a>
       </nav>
 
-      <a id="nav-rsvp-cta" href="#rsvp"
+      <a id="nav-rsvp-cta" href="#rsvp" data-i18n="navRsvp"
         class="bg-[#445332] hover:bg-[#354127] text-white font-sans text-sm font-medium tracking-wide rounded-full py-2.5 md:py-2 whitespace-nowrap transition-all duration-300 max-w-0 px-0 border-0 overflow-hidden opacity-0 pointer-events-none md:max-w-[240px] md:px-5 md:border md:border-[#445332] md:opacity-100 md:pointer-events-auto">
         Conferma presenza
       </a>
+    </div>
+
+    <!-- Language Switcher (desktop: beside navbar) -->
+    <div class="hidden md:block pointer-events-auto lang-switcher">
+      <div class="relative">
+        <div class="bg-[#FCF4E1]/35 backdrop-blur-sm border border-black/10 rounded-full shadow-lg shadow-black/5 p-3.5 flex items-center text-black">
+          <button type="button" onclick="toggleLangMenu(this, event)" aria-label="Lingua" aria-expanded="false"
+            class="lang-btn inline-flex items-center gap-1.5 text-[15px] font-medium text-black/80 hover:text-[#445332] px-2 py-2 leading-[22px] rounded-full transition">
+            <span class="lang-current-flag inline-flex items-center" aria-hidden="true"></span>
+            <i class="ph ph-caret-down text-sm" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div
+          class="lang-menu hidden absolute top-full mt-2 right-0 w-44 bg-[#FCF4E1]/95 backdrop-blur-md border border-black/10 rounded-2xl shadow-lg py-1.5 z-50 text-left">
+          <button type="button" onclick="setLanguage('it')" data-lang-option="it"
+            class="w-full text-left px-4 py-2 text-[15px] hover:bg-[#445332]/10 transition flex items-center justify-between">
+            <span class="inline-flex items-center gap-2"><svg class="w-5 h-3.5 rounded-[2px] ring-1 ring-black/10 shrink-0" viewBox="0 0 3 2"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#CE2B37"/></svg><span>Italiano</span></span><span class="text-black/45 text-sm">IT</span>
+          </button>
+          <button type="button" onclick="setLanguage('en')" data-lang-option="en"
+            class="w-full text-left px-4 py-2 text-[15px] hover:bg-[#445332]/10 transition flex items-center justify-between">
+            <span class="inline-flex items-center gap-2"><svg class="w-5 h-3.5 rounded-[2px] ring-1 ring-black/10 shrink-0" viewBox="0 0 60 30" overflow="hidden"><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="2.4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg><span>English</span></span><span class="text-black/45 text-sm">EN</span>
+          </button>
+          <button type="button" onclick="setLanguage('sq')" data-lang-option="sq"
+            class="w-full text-left px-4 py-2 text-[15px] hover:bg-[#445332]/10 transition flex items-center justify-between">
+            <span class="inline-flex items-center gap-2"><svg class="w-5 h-3.5 rounded-[2px] ring-1 ring-black/10 shrink-0" viewBox="0 0 100 70"><rect width="100" height="70" fill="#E41E20"/><path d="M50 22 L47 18 L43 16 L40 18 L43 20 L46 22 L44 26 L36 21 L26 20 L29 24 L25 26 L30 28 L27 31 L33 32 L30 35 L37 35 L43 32 L45 38 L40 46 L37 49 L41 49 L44 45 L46 47 L45 55 L48 53 L50 58 L52 53 L55 55 L54 47 L56 45 L59 49 L63 49 L60 46 L55 38 L57 32 L63 35 L70 35 L67 32 L73 31 L70 28 L75 26 L71 24 L74 20 L64 21 L56 26 L54 22 L57 20 L60 18 L57 16 L53 18 Z" fill="#111"/></svg><span>Shqip</span></span><span class="text-black/45 text-sm">SQ</span>
+          </button>
+          <button type="button" onclick="setLanguage('de')" data-lang-option="de"
+            class="w-full text-left px-4 py-2 text-[15px] hover:bg-[#445332]/10 transition flex items-center justify-between">
+            <span class="inline-flex items-center gap-2"><svg class="w-5 h-3.5 rounded-[2px] ring-1 ring-black/10 shrink-0" viewBox="0 0 3 2"><rect width="3" height="0.67" fill="#111"/><rect y="0.67" width="3" height="0.67" fill="#DD0000"/><rect y="1.33" width="3" height="0.67" fill="#FFCE00"/></svg><span>Deutsch</span></span><span class="text-black/45 text-sm">DE</span>
+          </button>
+        </div>
+      </div>
     </div>
   </header>
 
   <!-- Hero -->
   <section id="hero"
-    class="hero-bg min-h-screen flex flex-col justify-between text-black border-b border-black/10 pt-20 sm:pt-24 md:pt-28 pb-8 md:pb-12 px-6 sm:px-10 lg:px-16 relative overflow-hidden">
+    class="hero-bg aurora-bg min-h-screen flex flex-col justify-between text-black pt-20
+    sm:pt-24 md:pt-28 pb-8 md:pb-12 px-6 sm:px-10 lg:px-16 relative overflow-hidden">
+
+    <!-- Language Switcher (mobile: fixed non-floating at top-right of hero) -->
+    <div class="md:hidden absolute top-3 right-4 z-[60] lang-switcher">
+      <div class="relative">
+        <div class="bg-[#FCF4E1]/35 backdrop-blur-sm border border-black/10 rounded-full shadow-lg shadow-black/5 p-3.5 flex items-center text-black">
+          <button type="button" onclick="toggleLangMenu(this, event)" aria-label="Lingua" aria-expanded="false"
+            class="lang-btn inline-flex items-center gap-1.5 text-sm font-medium text-black/80 hover:text-[#445332] px-1.5 py-2.5 leading-[22px] rounded-full transition">
+            <span class="lang-current-flag inline-flex items-center" aria-hidden="true"></span>
+            <i class="ph ph-caret-down text-sm" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div
+          class="lang-menu hidden absolute top-full mt-2 right-0 w-44 bg-[#FCF4E1]/95 backdrop-blur-md border border-black/10 rounded-2xl shadow-lg py-1.5 z-50 text-left">
+          <button type="button" onclick="setLanguage('it')" data-lang-option="it"
+            class="w-full text-left px-4 py-2 text-[15px] hover:bg-[#445332]/10 transition flex items-center justify-between">
+            <span class="inline-flex items-center gap-2"><svg class="w-5 h-3.5 rounded-[2px] ring-1 ring-black/10 shrink-0" viewBox="0 0 3 2"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#CE2B37"/></svg><span>Italiano</span></span><span class="text-black/45 text-sm">IT</span>
+          </button>
+          <button type="button" onclick="setLanguage('en')" data-lang-option="en"
+            class="w-full text-left px-4 py-2 text-[15px] hover:bg-[#445332]/10 transition flex items-center justify-between">
+            <span class="inline-flex items-center gap-2"><svg class="w-5 h-3.5 rounded-[2px] ring-1 ring-black/10 shrink-0" viewBox="0 0 60 30" overflow="hidden"><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="2.4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg><span>English</span></span><span class="text-black/45 text-sm">EN</span>
+          </button>
+          <button type="button" onclick="setLanguage('sq')" data-lang-option="sq"
+            class="w-full text-left px-4 py-2 text-[15px] hover:bg-[#445332]/10 transition flex items-center justify-between">
+            <span class="inline-flex items-center gap-2"><svg class="w-5 h-3.5 rounded-[2px] ring-1 ring-black/10 shrink-0" viewBox="0 0 100 70"><rect width="100" height="70" fill="#E41E20"/><path d="M50 22 L47 18 L43 16 L40 18 L43 20 L46 22 L44 26 L36 21 L26 20 L29 24 L25 26 L30 28 L27 31 L33 32 L30 35 L37 35 L43 32 L45 38 L40 46 L37 49 L41 49 L44 45 L46 47 L45 55 L48 53 L50 58 L52 53 L55 55 L54 47 L56 45 L59 49 L63 49 L60 46 L55 38 L57 32 L63 35 L70 35 L67 32 L73 31 L70 28 L75 26 L71 24 L74 20 L64 21 L56 26 L54 22 L57 20 L60 18 L57 16 L53 18 Z" fill="#111"/></svg><span>Shqip</span></span><span class="text-black/45 text-sm">SQ</span>
+          </button>
+          <button type="button" onclick="setLanguage('de')" data-lang-option="de"
+            class="w-full text-left px-4 py-2 text-[15px] hover:bg-[#445332]/10 transition flex items-center justify-between">
+            <span class="inline-flex items-center gap-2"><svg class="w-5 h-3.5 rounded-[2px] ring-1 ring-black/10 shrink-0" viewBox="0 0 3 2"><rect width="3" height="0.67" fill="#111"/><rect y="0.67" width="3" height="0.67" fill="#DD0000"/><rect y="1.33" width="3" height="0.67" fill="#FFCE00"/></svg><span>Deutsch</span></span><span class="text-black/45 text-sm">DE</span>
+          </button>
+        </div>
+      </div>
+    </div>
 
     <!-- Watercolor cloud accent half out on the right -->
     <img src="images/watercolor-cloud.png" alt="" aria-hidden="true"
@@ -124,7 +192,7 @@
               Maria e Miraxh
             </h1>
 
-            <p
+            <p data-i18n="heroSubtitle"
               class="font-serif text-lg sm:text-xl md:text-2xl text-black/75 font-light leading-relaxed max-w-md mx-auto md:mx-0">
               Siamo felici di invitarvi al nostro&nbsp;matrimonio
             </p>
@@ -132,18 +200,18 @@
             <div class="w-12 h-px bg-black/25 mx-auto md:mx-0"></div>
 
             <div class="space-y-1 text-center md:text-left">
-              <p class="font-serif text-2xl sm:text-3xl text-black font-light tracking-tight">01 Maggio 2027
+              <p data-i18n="heroDate" class="font-serif text-2xl sm:text-3xl text-black font-light tracking-tight">01 Maggio 2027
               </p>
-              <p class="font-serif text-base sm:text-lg text-black/70 font-light tracking-widest">Sabato
+              <p data-i18n="heroDayTime" class="font-serif text-base sm:text-lg text-black/70 font-light tracking-widest">Sabato
                 &nbsp;·&nbsp; Ore 11:15</p>
             </div>
 
             <div class="pt-3 grid grid-cols-1 sm:grid-cols-2 gap-3 w-full max-w-xs sm:max-w-lg mx-auto md:mx-0">
-              <a id="hero-rsvp-cta" href="#rsvp"
+              <a id="hero-rsvp-cta" href="#rsvp" data-i18n="heroRsvpCta"
                 class="w-full text-center bg-[#445332] hover:bg-[#354127] text-white font-sans text-sm sm:text-base font-medium tracking-wide rounded-full px-6 py-3.5 sm:py-2.5 transition border border-[#445332] whitespace-nowrap">
                 Conferma presenza
               </a>
-              <button type="button" onclick="addToCalendarAuto()"
+              <button type="button" onclick="addToCalendarAuto()" data-i18n="heroCalendarCta"
                 class="w-full text-center bg-[#FFFFFF] hover:bg-[#F9F8F4] text-[#87442C] font-sans text-sm sm:text-base font-medium tracking-wide rounded-full px-6 py-3.5 sm:py-2.5 transition border border-[#87442C]/25 whitespace-nowrap">
                 Aggiungi al calendario
               </button>
@@ -153,7 +221,7 @@
           <div class="md:hidden text-center pt-6 pb-2">
             <a href="#hero-programme"
               class="inline-flex flex-col items-center text-black/55 hover:text-black transition group space-y-1">
-              <span class="text-[15px] tracking-widest font-light">Programma</span>
+              <span data-i18n="heroProgrammeScroll" class="text-[15px] tracking-widest font-light">Programma</span>
               <svg class="w-4 h-4 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
                   d="M19 14l-7 7m0 0l-7-7m7 7V3" />
@@ -170,7 +238,7 @@
             <div class="w-full space-y-1">
               <span
                 class="font-serif text-5xl sm:text-6xl text-black font-light tracking-tight leading-none block">11:15</span>
-              <p class="font-serif text-lg sm:text-xl text-black font-normal mt-2">Celebrazione del
+              <p data-i18n="ceremonyTitle" class="font-serif text-lg sm:text-xl text-black font-normal mt-2">Celebrazione del
                 matrimonio</p>
               <p class="text-[15px] sm:text-base text-black/75 font-light tracking-wide">Chiesa di San
                 Francesco</p>
@@ -179,16 +247,18 @@
                 <a href="https://maps.google.com/?q=Chiesa+di+San+Francesco+Piazza+Nicolo+Mauruzi+Tolentino+MC"
                   target="_blank" rel="noopener noreferrer"
                   class="inline-flex items-center text-[15px] font-medium text-[#87442C] hover:opacity-75 transition space-x-1.5 py-1.5 sm:py-0">
-                  <span>Indicazioni</span>
+                  <span data-i18n="directions">Indicazioni</span>
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M14 5l7 7m0 0l-7 7m7-7H3" />
                   </svg>
                 </a>
                 <button type="button" onclick="openParkingModal()"
                   class="inline-flex items-center text-[15px] font-medium text-[#445332] hover:opacity-75 transition space-x-1.5 py-1.5 sm:py-0">
-                  <span>Parcheggi</span>
+                  <span data-i18n="parkings">Parcheggi</span>
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M14 5l7 7m0 0l-7 7m7-7H3" />
                   </svg>
                 </button>
               </div>
@@ -197,14 +267,14 @@
             <div class="w-full space-y-1">
               <span
                 class="font-serif text-5xl sm:text-6xl text-black font-light tracking-tight leading-none block">13:00</span>
-              <p class="font-serif text-lg sm:text-xl text-black font-normal mt-2">Inizio ricevimento</p>
+              <p data-i18n="receptionTitle" class="font-serif text-lg sm:text-xl text-black font-normal mt-2">Inizio ricevimento</p>
               <p class="text-[15px] sm:text-base text-black/75 font-light tracking-wide">Casolare dei
                 segreti</p>
               <p class="text-[15px] text-black/65 font-light">Contrada San Lorenzo, 28 — Treia (MC)</p>
               <a href="https://maps.google.com/?q=Casolare+dei+Segreti+Contrada+San+Lorenzo+28+Treia+MC" target="_blank"
                 rel="noopener noreferrer" class="inline-flex items-center text-[15px] font-medium text-[#87442C] hover:opacity-75 transition
                   space-x-1.5 mt-2.5 py-1.5 sm:py-0 sm:pt-1">
-                <span>Indicazioni</span>
+                <span data-i18n="directions">Indicazioni</span>
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                 </svg>
@@ -216,7 +286,7 @@
           <div class="md:hidden text-center pt-8 pb-2">
             <a href="#rsvp"
               class="inline-flex flex-col items-center text-black/55 hover:text-black transition group space-y-1">
-              <span class="text-[15px] tracking-widest font-light">Conferma presenza</span>
+              <span data-i18n="heroRsvpScroll" class="text-[15px] tracking-widest font-light">Conferma presenza</span>
               <svg class="w-4 h-4 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
                   d="M19 14l-7 7m0 0l-7-7m7 7V3" />
@@ -231,7 +301,7 @@
     <div class="hidden md:block text-center relative z-10 pb-4 pt-2">
       <a href="#rsvp"
         class="inline-flex flex-col items-center text-black/55 hover:text-black transition group space-y-1.5">
-        <span class="text-[15px] tracking-widest font-light">Scopri di più</span>
+        <span data-i18n="heroDiscoverMore" class="text-[15px] tracking-widest font-light">Scopri di più</span>
         <svg class="w-4 h-4 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
         </svg>
@@ -240,24 +310,24 @@
   </section>
 
   <!-- RSVP -->
-  <section id="rsvp" class="pt-20 pb-14 px-4 bg-[#FCF4E1] relative overflow-hidden">
-    <img src="images/watercolor-cloud.png" alt="" aria-hidden="true"
-      class="pointer-events-none select-none mix-blend-multiply absolute top-10 left-0 -translate-x-1/2 rotate-[135deg] scale-x-[-1] w-[320px] sm:w-[440px] lg:w-[540px] opacity-70 z-0">
-    <img src="images/watercolor-cloud.png" alt="" aria-hidden="true"
-      class="pointer-events-none select-none mix-blend-multiply absolute bottom-0 right-0 translate-x-1/3 translate-y-1/4 rotate-45 scale-y-[-1] w-[380px] sm:w-[520px] lg:w-[700px] opacity-80 z-0">
+    <section id="rsvp" class="aurora-bg pt-20 pb-14 px-4 bg-[#FCF4E1] relative overflow-hidden">
+      <img src="images/watercolor-cloud.png" alt="" aria-hidden="true"
+        class="pointer-events-none select-none mix-blend-multiply absolute top-10 left-0 -translate-x-1/2 rotate-[135deg] scale-x-[-1] w-[320px] sm:w-[440px] lg:w-[540px] opacity-70 z-0">
+      <img src="images/watercolor-cloud.png" alt="" aria-hidden="true"
+        class="pointer-events-none select-none mix-blend-multiply absolute bottom-0 right-0 translate-x-1/3 translate-y-1/4 rotate-45 scale-y-[-1] w-[380px] sm:w-[520px] lg:w-[700px] opacity-80 z-0">
 
-    <div class="max-w-3xl mx-auto relative z-10">
+      <div class="max-w-3xl mx-auto relative z-10">
 
         <div class="text-center mb-8">
-          <h2 class="font-serif text-4xl sm:text-5xl md:text-6xl text-[#445332] font-normal tracking-tight">Conferma
+          <h2 data-i18n="rsvpTitle" class="font-serif text-4xl sm:text-5xl md:text-6xl text-[#445332] font-normal tracking-tight">Conferma
             presenza</h2>
           <div class="w-16 h-0.5 bg-[#445332]/30 mx-auto mt-4"></div>
-          <p class="text-gray-600 mt-4 text-sm sm:text-base font-light max-w-xl mx-auto">
+          <p data-i18n="rsvpDesc" class="text-gray-600 mt-4 text-sm sm:text-base font-light max-w-xl mx-auto">
             Compila il modulo qui sotto e facci sapere se sarai dei nostri
           </p>
 
           <div class="mt-8 pt-6 border-t border-[#445332]/15 text-center max-w-2xl mx-auto">
-            <p class="text-[15px] sm:text-base text-black/75 font-light mb-5">
+            <p data-i18n="rsvpContactIntro" class="text-[15px] sm:text-base text-black/75 font-light mb-5">
               Oppure chiamaci o mandaci un messaggio
             </p>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -289,190 +359,230 @@
         </div>
 
       </div>
-  </section>
+    </section>
 
-  <!-- Regali -->
-  <section id="regali" class="py-24 px-4 bg-[#445332] text-white relative">
-    <div class="max-w-3xl mx-auto relative z-10">
+    <!-- Regali -->
+      <section id="regali" class="aurora-bg-dark py-24 px-4 bg-[#445332] text-white relative">
 
-      <div class="text-center mb-16">
-        <h2 class="font-serif text-4xl sm:text-5xl md:text-6xl text-white font-normal tracking-tight">Una piccola nota
-          sui regali</h2>
-        <div class="w-16 h-0.5 bg-gold/50 mx-auto mt-4"></div>
-        <p class="text-white/85 mt-4 text-sm sm:text-base font-light max-w-xl mx-auto leading-relaxed">
-          Il regalo migliore che potete farci è senza dubbio condividere con noi questa giornata speciale.
-        </p>
-        <p class="text-white/85 mt-6 text-sm sm:text-base font-light max-w-xl mx-auto leading-relaxed">
-          Se avete il desiderio di donarci qualcosa, ecco un paio di idee che nascono da nostri bisogni concreti.
-        </p>
-      </div>
+        <div class="max-w-5xl mx-auto relative z-10">
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
-
-        <div class="bg-white text-black rounded-2xl p-7 sm:p-8 flex flex-col justify-between border border-black/10 shadow-sm">
-          <div>
-            <h3 class="font-serif text-2xl sm:text-3xl text-[#445332] font-normal">L'inizio della nostra vita&nbsp;insieme</h3>
-            <p class="text-[15px] text-black/60 font-light mt-1">Casa e spese</p>
-
-            <p class="text-[15px] text-black/75 font-light leading-relaxed my-4">
-              Dopo le nozze ci sposteremo nella bella <strong>Torino</strong>. Le spese saranno tante e qualsiasi aiuto
-              sarà accolto con immensa gratitudine! ❤️
+          <div class="text-center mb-16">
+            <h2 data-i18n-html="giftsTitleHtml" class="font-serif text-4xl sm:text-5xl md:text-6xl text-white font-normal tracking-tight">Una piccola
+              nota <span class="whitespace-nowrap">sui regali</span></h2>
+            <div class="w-16 h-0.5 bg-gold/50 mx-auto mt-4"></div>
+            <p data-i18n="giftsLead1" class="text-white/85 mt-4 text-sm sm:text-base font-light max-w-xl mx-auto leading-relaxed">
+              Il regalo migliore che potete farci è senza dubbio condividere con noi questa giornata speciale.
             </p>
+            <p data-i18n="giftsLead2" class="text-white/85 mt-6 text-sm sm:text-base font-light max-w-xl mx-auto leading-relaxed">
+              Se avete il desiderio di donarci qualcosa, ecco un paio di idee che nascono da nostri bisogni concreti.
+            </p>
+          </div>
 
-            <div class="space-y-4 my-4 bg-[#FCF4E1]/60 rounded-xl p-4 border border-[#445332]/10">
-              <div>
-                <span class="text-[15px] text-black/60 block">Intestatario</span>
-                <span class="text-[15px] font-medium text-black">Miraxh Tereziu Maria Vitali</span>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+
+            <div
+              class="bg-white text-black rounded-2xl p-5 sm:p-8 flex flex-col border border-black/10 shadow-sm">
+              <h3 data-i18n="giftHomeTitle" class="font-serif text-2xl sm:text-3xl text-[#445332] font-normal">L'inizio della nostra
+                vita&nbsp;insieme</h3>
+              <p data-i18n="giftHomeSubtitle" class="text-[15px] text-black/60 font-light mt-1">Casa e spese</p>
+
+              <p data-i18n-html="giftHomeDescHtml" class="text-[15px] text-black/75 font-light leading-relaxed my-4">
+                Dopo le nozze ci sposteremo nella bella <strong>Torino</strong>. Le spese saranno tante e qualsiasi
+                aiuto sarà accolto con immensa gratitudine! ❤️
+              </p>
+
+              <div class="space-y-3 mt-2">
+                <button type="button" onclick="copyField(this, 'Miraxh Tereziu Maria Vitali')"
+                  aria-label="Copia intestatario"
+                  class="w-full text-left bg-[#FCF4E1]/60 hover:bg-[#FCF4E1] rounded-xl p-3.5 border border-[#445332]/15 hover:border-[#445332]/35 transition flex items-center justify-between gap-3 group">
+                  <div class="min-w-0">
+                    <span data-i18n="fieldOwner" class="text-[15px] text-black/60 block">Intestatario</span>
+                    <span class="text-[15px] font-medium text-black break-words">Miraxh Tereziu Maria Vitali</span>
+                  </div>
+                  <i class="ph ph-copy copy-icon text-lg shrink-0 text-[#445332]/70 group-hover:text-[#445332] transition" aria-hidden="true"></i>
+                  <i class="ph ph-check copied-icon hidden text-lg shrink-0 text-[#445332]" aria-hidden="true"></i>
+                </button>
+
+                <button type="button" onclick="copyField(this, 'IT15C0366901600817886484712')"
+                  aria-label="Copia Iban"
+                  class="w-full text-left bg-[#FCF4E1]/60 hover:bg-[#FCF4E1] rounded-xl p-3.5 border border-[#445332]/15 hover:border-[#445332]/35 transition flex items-center justify-between gap-3 group">
+                  <div class="min-w-0">
+                    <span data-i18n="fieldIban" class="text-[15px] text-black/60 block">Iban</span>
+                    <span class="text-[15px] font-medium text-black whitespace-nowrap">IT15C0366901600817886484712</span>
+                  </div>
+                  <i class="ph ph-copy copy-icon text-lg shrink-0 text-[#445332]/70 group-hover:text-[#445332] transition" aria-hidden="true"></i>
+                  <i class="ph ph-check copied-icon hidden text-lg shrink-0 text-[#445332]" aria-hidden="true"></i>
+                </button>
               </div>
-              <div>
-                <span class="text-[15px] text-black/60 block">Iban</span>
-                <span id="iban-text"
-                  class="font-mono text-[15px] tracking-wider text-[#445332] font-medium break-all">IT</span>
+            </div>
+
+            <div
+              class="bg-white text-black rounded-2xl p-5 sm:p-8 flex flex-col border border-black/10 shadow-sm">
+              <h3 data-i18n="giftVietnamTitle" class="font-serif text-2xl sm:text-3xl text-[#445332] font-normal">Il Vietnam ci aspetta!</h3>
+              <p data-i18n="giftVietnamSubtitle" class="text-[15px] text-black/60 font-light mt-1">Luna di miele</p>
+
+              <p data-i18n="giftVietnamDesc" class="text-[15px] text-black/75 font-light leading-relaxed my-4">
+                Se siete appassionati di viaggi come noi e vorreste contribuire alla nostra magica luna di miele in
+                Vietnam, potete effettuare un bonifico a vostro nome direttamente all'agenzia!
+              </p>
+
+              <div class="space-y-3 mt-2">
+                <button type="button" onclick="copyField(this, '0733201687')"
+                  aria-label="Copia telefono"
+                  class="w-full text-left bg-[#FCF4E1]/60 hover:bg-[#FCF4E1] rounded-xl p-3.5 border border-[#445332]/15 hover:border-[#445332]/35 transition flex items-center justify-between gap-3 group">
+                  <div class="min-w-0">
+                    <span data-i18n="fieldPhone" class="text-[15px] text-black/60 block">Telefono / Contatto</span>
+                    <span class="text-[15px] font-medium text-black">0733201687</span>
+                  </div>
+                  <i class="ph ph-copy copy-icon text-lg shrink-0 text-[#445332]/70 group-hover:text-[#445332] transition" aria-hidden="true"></i>
+                  <i class="ph ph-check copied-icon hidden text-lg shrink-0 text-[#445332]" aria-hidden="true"></i>
+                </button>
+
+                <button type="button" onclick="copyField(this, 'Estrovagante di Brutto Ester')"
+                  aria-label="Copia intestatario"
+                  class="w-full text-left bg-[#FCF4E1]/60 hover:bg-[#FCF4E1] rounded-xl p-3.5 border border-[#445332]/15 hover:border-[#445332]/35 transition flex items-center justify-between gap-3 group">
+                  <div class="min-w-0">
+                    <span data-i18n="fieldOwner" class="text-[15px] text-black/60 block">Intestatario</span>
+                    <span class="text-[15px] font-medium text-black break-words">Estrovagante di Brutto Ester</span>
+                  </div>
+                  <i class="ph ph-copy copy-icon text-lg shrink-0 text-[#445332]/70 group-hover:text-[#445332] transition" aria-hidden="true"></i>
+                  <i class="ph ph-check copied-icon hidden text-lg shrink-0 text-[#445332]" aria-hidden="true"></i>
+                </button>
+
+                <button type="button" onclick="copyField(this, 'IT90Y0538713406000004803715')"
+                  aria-label="Copia Iban"
+                  class="w-full text-left bg-[#FCF4E1]/60 hover:bg-[#FCF4E1] rounded-xl p-3.5 border border-[#445332]/15 hover:border-[#445332]/35 transition flex items-center justify-between gap-3 group">
+                  <div class="min-w-0">
+                    <span data-i18n="fieldIban" class="text-[15px] text-black/60 block">Iban</span>
+                    <span class="text-[15px] font-medium text-black whitespace-nowrap">IT90Y0538713406000004803715</span>
+                  </div>
+                  <i class="ph ph-copy copy-icon text-lg shrink-0 text-[#445332]/70 group-hover:text-[#445332] transition" aria-hidden="true"></i>
+                  <i class="ph ph-check copied-icon hidden text-lg shrink-0 text-[#445332]" aria-hidden="true"></i>
+                </button>
+
+                <button type="button" onclick="copyField(this, t('giftVietnamReference'))"
+                  aria-label="Copia causale"
+                  class="w-full text-left bg-[#FCF4E1]/60 hover:bg-[#FCF4E1] rounded-xl p-3.5 border border-[#445332]/15 hover:border-[#445332]/35 transition flex items-center justify-between gap-3 group">
+                  <div class="min-w-0">
+                    <span data-i18n="fieldReference" class="text-[15px] text-black/60 block">Causale</span>
+                    <span data-i18n="giftVietnamReference" class="text-[15px] font-medium text-black break-words">Miraxh e Maria [Il vostro nome]</span>
+                  </div>
+                  <i class="ph ph-copy copy-icon text-lg shrink-0 text-[#445332]/70 group-hover:text-[#445332] transition" aria-hidden="true"></i>
+                  <i class="ph ph-check copied-icon hidden text-lg shrink-0 text-[#445332]" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Alloggi -->
+      <section id="alloggi"
+        class="aurora-bg pt-12 pb-32 sm:pt-16 sm:pb-40 px-4 bg-[#FCF4E1] border-b border-[#445332]/10 relative
+        overflow-hidden">
+        <img src="images/watercolor-cloud.png" alt="" aria-hidden="true"
+          class="pointer-events-none select-none mix-blend-multiply absolute top-10 left-0 -translate-x-1/2 -rotate-12 scale-x-[-1] w-[420px] sm:w-[580px] lg:w-[760px] opacity-80 z-0">
+
+        <div class="max-w-7xl mx-auto relative z-10">
+
+          <div class="text-center mb-8 sm:mb-10">
+            <h2 data-i18n="staysTitle" class="font-serif text-4xl sm:text-5xl md:text-6xl text-[#445332] font-normal tracking-tight">Dove
+              alloggiare</h2>
+            <div class="w-16 h-0.5 bg-[#445332]/30 mx-auto mt-4"></div>
+          </div>
+
+          <div class="md:px-10 lg:px-24">
+            <div id="alloggi-map"
+              class="w-full h-[380px] sm:h-[580px] lg:h-[720px] rounded-2xl overflow-hidden border border-[#445332]/20 shadow-md">
+            </div>
+
+            <!-- Horizontal scrolling carousel -->
+            <div class="mt-10 relative">
+              <div id="alloggi-carousel" class="carousel-scroll flex gap-3 overflow-x-auto snap-x snap-mandatory pb-4">
+              </div>
+
+              <div class="flex items-center justify-center gap-3 mt-5">
+                <button type="button" onclick="scrollCarousel(-1)" data-i18n-aria="scrollLeftAria" aria-label="Scorri a sinistra"
+                  class="w-11 h-11 sm:w-10 sm:h-10 rounded-full border border-[#445332]/30 text-[#445332] hover:bg-[#445332] hover:text-white transition flex items-center justify-center">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                  </svg>
+                </button>
+                <button type="button" onclick="scrollCarousel(1)" data-i18n-aria="scrollRightAria" aria-label="Scorri a destra"
+                  class="w-11 h-11 sm:w-10 sm:h-10 rounded-full border border-[#445332]/30 text-[#445332] hover:bg-[#445332] hover:text-white transition flex items-center justify-center">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                  </svg>
+                </button>
               </div>
             </div>
           </div>
 
-          <div class="mt-4">
-            <p id="copy-feedback" class="text-center text-[15px] text-[#445332] mb-2 opacity-0 transition-opacity">
-              Iban copiato negli appunti!</p>
-            <button onclick="copyIBAN()" id="copy-btn"
-              class="w-full bg-[#445332] hover:bg-[#354127] text-white font-sans font-medium text-sm tracking-wide rounded-full py-3.5 sm:py-2.5 px-4 transition flex items-center justify-center">
-              <span id="copy-text">Copia Iban</span>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="bg-[#445332] text-white pt-32 pb-20 sm:py-20 px-4 border-t border-white/10 text-center relative">
+        <img src="images/maria-sitting.png" alt="Maria"
+          class="pointer-events-none select-none absolute top-0 -translate-y-[52%] left-5 sm:left-12 md:left-[12%] lg:left-[18%] xl:left-[22%] h-[215px] sm:h-[280px] md:h-[330px] lg:h-[360px] w-auto z-20 drop-shadow-[0_6px_10px_rgba(0,0,0,0.22)]">
+        <img src="images/miraxh-sitting.png" alt="Miraxh"
+          class="pointer-events-none select-none absolute top-0 -translate-y-[47%] right-5 sm:right-12 md:right-[12%] lg:right-[18%] xl:right-[22%] h-[200px] sm:h-[260px] md:h-[305px] lg:h-[335px] w-auto z-20 drop-shadow-[0_6px_10px_rgba(0,0,0,0.22)]">
+
+        <div class="max-w-4xl mx-auto space-y-6 relative z-10">
+
+          <div class="flex items-center justify-center space-x-2 text-white opacity-90">
+            <span class="font-serif text-2xl font-light">M</span>
+            <svg class="w-4 h-7 text-white inline" viewBox="0 0 24 34" fill="none" stroke="currentColor"
+              stroke-width="1.8">
+              <circle cx="12" cy="11.5" r="7.5" stroke="currentColor" />
+              <circle cx="12" cy="22.5" r="7.5" stroke="currentColor" />
+            </svg>
+            <span class="font-serif text-2xl font-light">M</span>
+          </div>
+
+          <p data-i18n="footerCouple" class="font-moontime text-4xl md:text-5xl text-gold-light">Maria e Miraxh</p>
+          <p data-i18n="footerMeta" class="font-serif text-base tracking-wider text-white/85">01 Maggio 2027 · Tolentino (MC)</p>
+          <div class="w-16 h-px bg-gold/40 mx-auto"></div>
+          <p data-i18n="footerNote" class="text-[15px] text-white/70 font-light tracking-wider">Non vediamo l'ora di festeggiare con voi!</p>
+
+        </div>
+      </footer>
+
+      <!-- Parking Overlay -->
+      <div id="parking-modal" role="dialog" aria-modal="true" aria-labelledby="parking-modal-title"
+        class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/50 backdrop-blur-sm px-6 py-10 sm:p-8"
+        onclick="handleParkingBackdropClick(event)">
+        <div
+          class="bg-[#FCF4E1] text-black rounded-2xl border border-[#445332]/20 shadow-2xl max-w-xl w-full max-h-[80vh] sm:max-h-[85vh] flex flex-col overflow-hidden">
+          <div class="px-6 pt-6 pb-5 border-b border-[#445332]/15 flex items-start justify-between gap-4">
+            <div>
+              <h3 id="parking-modal-title" data-i18n="parkingTitle" class="font-serif text-2xl sm:text-3xl text-[#445332] font-normal">Dove
+                parcheggiare</h3>
+              <p data-i18n="parkingSubtitle" class="text-[14px] text-black/65 font-light mt-1">Nei pressi della Chiesa di San Francesco (Piazza
+                Nicolò Mauruzi)</p>
+            </div>
+            <button type="button" onclick="closeParkingModal()" data-i18n-aria="parkingCloseAria" aria-label="Chiudi"
+              class="w-10 h-10 sm:w-8 sm:h-8 rounded-full border border-[#445332]/25 text-[#445332] hover:bg-[#445332] hover:text-white transition flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+              </svg>
             </button>
           </div>
-        </div>
 
-        <div class="bg-white text-black rounded-2xl p-7 sm:p-8 flex flex-col justify-between border border-black/10 shadow-sm">
-          <div>
-            <h3 class="font-serif text-2xl sm:text-3xl text-[#445332] font-normal">Il Vietnam ci aspetta!</h3>
-            <p class="text-[15px] text-black/60 font-light mt-1">Luna di miele</p>
-
-            <p class="text-[15px] text-black/75 font-light leading-relaxed my-4">
-              Se siete appassionati di viaggi come noi e vorreste contribuire alla nostra magica luna di miele in
-              Vietnam, potete rivolgervi direttamente in agenzia:
-            </p>
-
-            <div class="space-y-2.5 bg-[#FCF4E1]/60 rounded-xl p-4 border border-[#445332]/10 my-4 text-[15px] font-light text-black/85">
-              <p><strong class="font-medium text-black">Referente:</strong> Ester Brutto</p>
-              <p><strong class="font-medium text-black">Agenzia:</strong> Estrovagante</p>
-              <p><strong class="font-medium text-black">Indirizzo:</strong> Borgo Sforzacosta, 92a, 62100 Macerata MC</p>
-              <p><strong class="font-medium text-black">Telefono / Contatto:</strong> <a href="tel:0733201687" class="hover:text-[#445332] transition">0733201687</a></p>
+          <div class="px-6 pt-5">
+            <div data-i18n-html="parkingNoteHtml" class="bg-[#445332] text-white rounded-xl px-4 py-3.5 text-[14px] font-light leading-snug">
+              <strong class="font-medium">Nota:</strong> il 1° maggio è festivo, quindi i parcheggi (incluse le strisce
+              blu) non si pagano!
             </div>
           </div>
 
-          <div class="mt-4">
-            <a href="https://wa.me/?text=Ciao%20Ester,%20vorrei%20informazioni%20per%20contribuire%20alla%20luna%20di%20miele%20in%20Vietnam%20di%20Maria%20e%20Miraxh!"
-              target="_blank"
-              class="w-full bg-[#445332] hover:bg-[#354127] text-white font-sans font-medium text-sm tracking-wide rounded-full py-3.5 sm:py-2.5 px-4 transition flex items-center justify-center">
-              <span>Contatta agenzia viaggi</span>
-            </a>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Alloggi -->
-  <section id="alloggi"
-    class="pt-12 pb-32 sm:pt-16 sm:pb-40 px-4 bg-[#FCF4E1] border-b border-[#445332]/10 relative overflow-hidden">
-    <img src="images/watercolor-cloud.png" alt="" aria-hidden="true"
-      class="pointer-events-none select-none mix-blend-multiply absolute top-10 left-0 -translate-x-1/2 -rotate-12 scale-x-[-1] w-[420px] sm:w-[580px] lg:w-[760px] opacity-80 z-0">
-
-    <div class="max-w-7xl mx-auto relative z-10">
-
-      <div class="text-center mb-8 sm:mb-10">
-        <h2 class="font-serif text-4xl sm:text-5xl md:text-6xl text-[#445332] font-normal tracking-tight">Dove
-          alloggiare</h2>
-        <div class="w-16 h-0.5 bg-[#445332]/30 mx-auto mt-4"></div>
-      </div>
-
-      <div class="md:px-10 lg:px-24">
-        <div id="alloggi-map"
-          class="w-full h-[380px] sm:h-[580px] lg:h-[720px] rounded-2xl overflow-hidden border border-[#445332]/20 shadow-md">
-        </div>
-
-        <!-- Horizontal scrolling carousel -->
-        <div class="mt-10 relative">
-          <div id="alloggi-carousel" class="carousel-scroll flex gap-5 overflow-x-auto snap-x snap-mandatory pb-4">
-          </div>
-
-          <div class="flex items-center justify-center gap-3 mt-5">
-            <button type="button" onclick="scrollCarousel(-1)" aria-label="Scorri a sinistra"
-              class="w-11 h-11 sm:w-10 sm:h-10 rounded-full border border-[#445332]/30 text-[#445332] hover:bg-[#445332] hover:text-white transition flex items-center justify-center">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
-              </svg>
-            </button>
-            <button type="button" onclick="scrollCarousel(1)" aria-label="Scorri a destra"
-              class="w-11 h-11 sm:w-10 sm:h-10 rounded-full border border-[#445332]/30 text-[#445332] hover:bg-[#445332] hover:text-white transition flex items-center justify-center">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-              </svg>
-            </button>
-          </div>
+          <div id="parking-list" class="px-6 pt-5 pb-7 overflow-y-auto space-y-3.5"></div>
         </div>
       </div>
 
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="bg-[#445332] text-white pt-32 pb-20 sm:py-20 px-4 border-t border-white/10 text-center relative">
-    <img src="images/maria-sitting.png" alt="Maria"
-      class="pointer-events-none select-none absolute top-0 -translate-y-[52%] left-5 sm:left-12 md:left-[12%] lg:left-[18%] xl:left-[22%] h-[215px] sm:h-[280px] md:h-[330px] lg:h-[360px] w-auto z-20 drop-shadow-[0_6px_10px_rgba(0,0,0,0.22)]">
-    <img src="images/miraxh-sitting.png" alt="Miraxh"
-      class="pointer-events-none select-none absolute top-0 -translate-y-[47%] right-5 sm:right-12 md:right-[12%] lg:right-[18%] xl:right-[22%] h-[200px] sm:h-[260px] md:h-[305px] lg:h-[335px] w-auto z-20 drop-shadow-[0_6px_10px_rgba(0,0,0,0.22)]">
-
-    <div class="max-w-4xl mx-auto space-y-6 relative z-10">
-
-      <div class="flex items-center justify-center space-x-2 text-white opacity-90">
-        <span class="font-serif text-2xl font-light">M</span>
-        <svg class="w-4 h-7 text-white inline" viewBox="0 0 24 34" fill="none" stroke="currentColor" stroke-width="1.8">
-          <circle cx="12" cy="11.5" r="7.5" stroke="currentColor" />
-          <circle cx="12" cy="22.5" r="7.5" stroke="currentColor" />
-        </svg>
-        <span class="font-serif text-2xl font-light">M</span>
-      </div>
-
-      <p class="font-moontime text-4xl md:text-5xl text-gold-light">Maria e Miraxh</p>
-      <p class="font-serif text-base tracking-wider text-white/85">01 Maggio 2027 · Tolentino (MC)</p>
-      <div class="w-16 h-px bg-gold/40 mx-auto"></div>
-      <p class="text-[15px] text-white/70 font-light tracking-wider">Non vediamo l'ora di festeggiare con voi!</p>
-
-    </div>
-  </footer>
-
-  <!-- Parking Overlay -->
-  <div id="parking-modal" role="dialog" aria-modal="true" aria-labelledby="parking-modal-title"
-    class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/50 backdrop-blur-sm px-6 py-10 sm:p-8"
-    onclick="handleParkingBackdropClick(event)">
-    <div class="bg-[#FCF4E1] text-black rounded-2xl border border-[#445332]/20 shadow-2xl max-w-xl w-full max-h-[80vh] sm:max-h-[85vh] flex flex-col overflow-hidden">
-      <div class="px-6 pt-6 pb-5 border-b border-[#445332]/15 flex items-start justify-between gap-4">
-        <div>
-          <h3 id="parking-modal-title" class="font-serif text-2xl sm:text-3xl text-[#445332] font-normal">Dove parcheggiare</h3>
-          <p class="text-[14px] text-black/65 font-light mt-1">Nei pressi della Chiesa di San Francesco (Piazza Nicolò Mauruzi)</p>
-        </div>
-        <button type="button" onclick="closeParkingModal()" aria-label="Chiudi"
-          class="w-10 h-10 sm:w-8 sm:h-8 rounded-full border border-[#445332]/25 text-[#445332] hover:bg-[#445332] hover:text-white transition flex items-center justify-center shrink-0">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-
-      <div class="px-6 pt-5">
-        <div class="bg-[#445332] text-white rounded-xl px-4 py-3.5 text-[14px] font-light leading-snug">
-          <strong class="font-medium">Nota:</strong> il 1° maggio è festivo, quindi i parcheggi (incluse le strisce blu) non si pagano!
-        </div>
-      </div>
-
-      <div id="parking-list" class="px-6 pt-5 pb-7 overflow-y-auto space-y-3.5"></div>
-    </div>
-  </div>
-
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="scripts.js"></script>
+      <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+      <script src="scripts.js"></script>
 </body>
 
 </html>

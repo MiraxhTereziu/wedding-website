@@ -1,3 +1,395 @@
+const SUPPORTED_LANGS = ['it', 'en', 'sq', 'de'];
+
+function detectPreferredLanguage() {
+  const saved = localStorage.getItem('wedding_lang');
+  if (saved && SUPPORTED_LANGS.includes(saved)) return saved;
+
+  const browserLangs = Array.isArray(navigator.languages) && navigator.languages.length
+    ? navigator.languages
+    : [navigator.language || ''];
+
+  for (const raw of browserLangs) {
+    const base = String(raw).toLowerCase().split(/[-_]/)[0];
+    if (SUPPORTED_LANGS.includes(base)) return base;
+  }
+
+  try {
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+    if (tz === 'Europe/Tirane') return 'sq';
+    if (['Europe/Berlin', 'Europe/Vienna', 'Europe/Zurich', 'Europe/Vaduz', 'Europe/Luxembourg'].includes(tz)) return 'de';
+    if (['Europe/Rome', 'Europe/Vatican', 'Europe/San_Marino'].includes(tz)) return 'it';
+    if (tz.startsWith('America/') || tz.startsWith('Australia/') || ['Europe/London', 'Europe/Dublin', 'Pacific/Auckland'].includes(tz)) return 'en';
+  } catch (_) {}
+
+  return 'it';
+}
+
+let currentLang = detectPreferredLanguage();
+
+const translations = {
+  it: {
+    pageTitle: 'Maria & Miraxh — 01 Maggio 2027',
+    navGifts: 'Regalo',
+    navStays: 'Alloggi',
+    navRsvp: 'Conferma presenza',
+    heroSubtitle: 'Siamo felici di invitarvi al nostro matrimonio',
+    heroDate: '01 Maggio 2027',
+    heroDayTime: 'Sabato \u00a0·\u00a0 Ore 11:15',
+    heroRsvpCta: 'Conferma presenza',
+    heroCalendarCta: 'Aggiungi al calendario',
+    heroProgrammeScroll: 'Programma',
+    ceremonyTitle: 'Celebrazione del matrimonio',
+    directions: 'Indicazioni',
+    parkings: 'Parcheggi',
+    receptionTitle: 'Inizio ricevimento',
+    heroRsvpScroll: 'Conferma presenza',
+    heroDiscoverMore: 'Scopri di più',
+    rsvpTitle: 'Conferma presenza',
+    rsvpDesc: 'Compila il modulo qui sotto e facci sapere se sarai dei nostri',
+    rsvpContactIntro: 'Oppure chiamaci o mandaci un messaggio',
+    giftsTitleHtml: 'Una piccola nota <span class="whitespace-nowrap">sui regali</span>',
+    giftsLead1: 'Il regalo migliore che potete farci è senza dubbio condividere con noi questa giornata speciale.',
+    giftsLead2: 'Se avete il desiderio di donarci qualcosa, ecco un paio di idee che nascono da nostri bisogni concreti.',
+    giftHomeTitle: 'L\'inizio della nostra vita\u00a0insieme',
+    giftHomeSubtitle: 'Casa e spese',
+    giftHomeDescHtml: 'Dopo le nozze ci sposteremo nella bella <strong>Torino</strong>. Le spese saranno tante e qualsiasi aiuto sarà accolto con immensa gratitudine! ❤️',
+    fieldOwner: 'Intestatario',
+    fieldIban: 'Iban',
+    giftVietnamTitle: 'Il Vietnam ci aspetta!',
+    giftVietnamSubtitle: 'Luna di miele',
+    giftVietnamDesc: 'Se siete appassionati di viaggi come noi e vorreste contribuire alla nostra magica luna di miele in Vietnam, potete effettuare un bonifico a vostro nome direttamente all\'agenzia!',
+    fieldPhone: 'Telefono / Contatto',
+    fieldReference: 'Causale',
+    giftVietnamReference: 'Miraxh e Maria [Il vostro nome]',
+    staysTitle: 'Dove alloggiare',
+    scrollLeftAria: 'Scorri a sinistra',
+    scrollRightAria: 'Scorri a destra',
+    footerCouple: 'Maria e Miraxh',
+    footerMeta: '01 Maggio 2027 · Tolentino (MC)',
+    footerNote: 'Non vediamo l\'ora di festeggiare con voi!',
+    parkingTitle: 'Dove parcheggiare',
+    parkingSubtitle: 'Nei pressi della Chiesa di San Francesco (Piazza Nicolò Mauruzi)',
+    parkingCloseAria: 'Chiudi',
+    parkingNoteHtml: '<strong class="font-medium">Nota:</strong> il 1° maggio è festivo, quindi i parcheggi (incluse le strisce blu) non si pagano!',
+    mapOpenMaps: 'Apri su Google Maps',
+    mapRecenter: 'Centra',
+    mapRecenterAria: 'Centra mappa',
+    calTitle: 'Matrimonio Maria e Miraxh',
+    types: {
+      'Casa vacanze': 'Casa vacanze',
+      'Agriturismo': 'Agriturismo',
+      'B&B': 'B&B',
+      'Hotel': 'Hotel',
+      'Ostello': 'Ostello'
+    },
+    parkingDistances: [
+      'Davanti alla chiesa (~50 m · 1 min a piedi)',
+      '~140 m · 2 min a piedi',
+      '~170 m · 2 min a piedi',
+      '~250 m · 3 min a piedi',
+      '~260 m · 3 min a piedi',
+      '~300 m · 4 min a piedi',
+      '~450 m · 5 min a piedi',
+      '~500 m · 6 min a piedi'
+    ]
+  },
+  en: {
+    pageTitle: 'Maria & Miraxh — May 1, 2027',
+    navGifts: 'Gifts',
+    navStays: 'Accommodations',
+    navRsvp: 'RSVP',
+    heroSubtitle: 'We are delighted to invite you to our wedding',
+    heroDate: 'May 1, 2027',
+    heroDayTime: 'Saturday \u00a0·\u00a0 11:15 AM',
+    heroRsvpCta: 'RSVP',
+    heroCalendarCta: 'Add to calendar',
+    heroProgrammeScroll: 'Schedule',
+    ceremonyTitle: 'Wedding ceremony',
+    directions: 'Directions',
+    parkings: 'Parking',
+    receptionTitle: 'Reception begins',
+    heroRsvpScroll: 'RSVP',
+    heroDiscoverMore: 'Discover more',
+    rsvpTitle: 'RSVP',
+    rsvpDesc: 'Kindly fill out the form below to let us know if you will join us and help us organize every detail.',
+    rsvpContactIntro: 'Or you can reach out by calling or messaging us here:',
+    giftsTitleHtml: 'A little note <span class="whitespace-nowrap">on gifts</span>',
+    giftsLead1: 'The best gift you can give us is undoubtedly sharing this special day with us.',
+    giftsLead2: 'If you wish to gift us something, here are a couple of ideas born from our practical needs.',
+    giftHomeTitle: 'The start of our life\u00a0together',
+    giftHomeSubtitle: 'Home & living',
+    giftHomeDescHtml: 'After the wedding we will move to lovely <strong>Turin</strong>. Expenses will be many and any help will be received with immense gratitude! ❤️',
+    fieldOwner: 'Account holder',
+    fieldIban: 'IBAN',
+    giftVietnamTitle: 'Vietnam awaits us!',
+    giftVietnamSubtitle: 'Honeymoon',
+    giftVietnamDesc: 'If you love travelling as much as we do and would like to contribute to our magical honeymoon in Vietnam, you can send a bank transfer in your name directly to the travel agency!',
+    fieldPhone: 'Phone / Contact',
+    fieldReference: 'Payment reference',
+    giftVietnamReference: 'Miraxh e Maria [Your name]',
+    staysTitle: 'Where to stay',
+    scrollLeftAria: 'Scroll left',
+    scrollRightAria: 'Scroll right',
+    footerCouple: 'Maria & Miraxh',
+    footerMeta: 'May 1, 2027 · Tolentino (MC)',
+    footerNote: 'We can\'t wait to celebrate with you!',
+    parkingTitle: 'Where to park',
+    parkingSubtitle: 'Near Chiesa di San Francesco (Piazza Nicolò Mauruzi)',
+    parkingCloseAria: 'Close',
+    parkingNoteHtml: '<strong class="font-medium">Note:</strong> May 1st is a public holiday in Italy, so street parking (including blue zones) is free!',
+    mapOpenMaps: 'Open in Google Maps',
+    mapRecenter: 'Center',
+    mapRecenterAria: 'Center map',
+    calTitle: 'Maria & Miraxh Wedding',
+    types: {
+      'Casa vacanze': 'Holiday home',
+      'Agriturismo': 'Farm stay',
+      'B&B': 'B&B',
+      'Hotel': 'Hotel',
+      'Ostello': 'Hostel'
+    },
+    parkingDistances: [
+      'In front of the church (~50 m · 1 min walk)',
+      '~140 m · 2 min walk',
+      '~170 m · 2 min walk',
+      '~250 m · 3 min walk',
+      '~260 m · 3 min walk',
+      '~300 m · 4 min walk',
+      '~450 m · 5 min walk',
+      '~500 m · 6 min walk'
+    ]
+  },
+  sq: {
+    pageTitle: 'Maria & Miraxh — 01 Maj 2027',
+    navGifts: 'Dhuratat',
+    navStays: 'Akomodimi',
+    navRsvp: 'Konfirmo pjesëmarrjen',
+    heroSubtitle: 'Jemi të lumtur t\'ju ftojmë në dasmën tonë',
+    heroDate: '01 Maj 2027',
+    heroDayTime: 'E shtunë \u00a0·\u00a0 Ora 11:15',
+    heroRsvpCta: 'Konfirmo pjesëmarrjen',
+    heroCalendarCta: 'Shto në kalendar',
+    heroProgrammeScroll: 'Programi',
+    ceremonyTitle: 'Ceremonia e martesës',
+    directions: 'Udhëzime',
+    parkings: 'Parkimet',
+    receptionTitle: 'Fillimi i pritjes',
+    heroRsvpScroll: 'Konfirmo pjesëmarrjen',
+    heroDiscoverMore: 'Zbulo më shumë',
+    rsvpTitle: 'Konfirmo pjesëmarrjen',
+    rsvpDesc: 'Ju lutemi të plotësoni formularin më poshtë për të na njoftuar nëse do të jeni me ne dhe për të na ndihmuar të organizojmë sa më mirë çdo detaj.',
+    rsvpContactIntro: 'Ose mund të na kontaktoni duke na telefonuar apo shkruar këtu:',
+    giftsTitleHtml: 'Një shënim i vogël <span class="whitespace-nowrap">për dhuratat</span>',
+    giftsLead1: 'Dhurata më e mirë që mund të na bëni është pa dyshim të ndani me ne këtë ditë të veçantë.',
+    giftsLead2: 'Nëse dëshironi të na dhuroni diçka, ja dy ide që lindin nga nevojat tona konkrete.',
+    giftHomeTitle: 'Fillimi i jetës sonë\u00a0së bashku',
+    giftHomeSubtitle: 'Shtëpia dhe shpenzimet',
+    giftHomeDescHtml: 'Pas dasmës do të zhvendosemi në qytetin e bukur të <strong>Torinos</strong>. Shpenzimet do të jenë të shumta dhe çdo ndihmë do të pritet me mirënjohje të pafund! ❤️',
+    fieldOwner: 'Mbajtësi i llogarisë',
+    fieldIban: 'IBAN',
+    giftVietnamTitle: 'Vietnami na pret!',
+    giftVietnamSubtitle: 'Muaji i mjaltit',
+    giftVietnamDesc: 'Nëse jeni të apasionuar pas udhëtimeve si ne dhe dëshironi të kontribuoni për muajin tonë magjik të mjaltit në Vietnam, mund të bëni një transfertë bankare në emrin tuaj direkt në agjenci!',
+    fieldPhone: 'Telefoni / Kontakti',
+    fieldReference: 'Përshkrimi',
+    giftVietnamReference: 'Miraxh e Maria [Emri juaj]',
+    staysTitle: 'Ku të akomodoheni',
+    scrollLeftAria: 'Lëviz majtas',
+    scrollRightAria: 'Lëviz djathtas',
+    footerCouple: 'Maria dhe Miraxh',
+    footerMeta: '01 Maj 2027 · Tolentino (MC)',
+    footerNote: 'Mezi presim të festojmë me ju!',
+    parkingTitle: 'Ku të parkoni',
+    parkingSubtitle: 'Pranë Chiesa di San Francesco (Piazza Nicolò Mauruzi)',
+    parkingCloseAria: 'Mbyll',
+    parkingNoteHtml: '<strong class="font-medium">Shënim:</strong> 1 Maji është ditë feste zyrtare, ndaj parkimet (përfshirë vijat blu) janë falas!',
+    mapOpenMaps: 'Hap në Google Maps',
+    mapRecenter: 'Qendërzo',
+    mapRecenterAria: 'Qendërzo hartën',
+    calTitle: 'Dasma e Maria dhe Miraxh',
+    types: {
+      'Casa vacanze': 'Shtëpi pushimi',
+      'Agriturismo': 'Agroturizëm',
+      'B&B': 'B&B',
+      'Hotel': 'Hotel',
+      'Ostello': 'Hostel'
+    },
+    parkingDistances: [
+      'Përballë kishës (~50 m · 1 min në këmbë)',
+      '~140 m · 2 min në këmbë',
+      '~170 m · 2 min në këmbë',
+      '~250 m · 3 min në këmbë',
+      '~260 m · 3 min në këmbë',
+      '~300 m · 4 min në këmbë',
+      '~450 m · 5 min në këmbë',
+      '~500 m · 6 min në këmbë'
+    ]
+  },
+  de: {
+    pageTitle: 'Maria & Miraxh — 01. Mai 2027',
+    navGifts: 'Geschenke',
+    navStays: 'Unterkünfte',
+    navRsvp: 'Zusage',
+    heroSubtitle: 'Wir freuen uns sehr, euch zu unserer Hochzeit einzuladen',
+    heroDate: '01. Mai 2027',
+    heroDayTime: 'Samstag \u00a0·\u00a0 11:15 Uhr',
+    heroRsvpCta: 'Zusage senden',
+    heroCalendarCta: 'Zum Kalender hinzufügen',
+    heroProgrammeScroll: 'Programm',
+    ceremonyTitle: 'Trauung',
+    directions: 'Route',
+    parkings: 'Parkplätze',
+    receptionTitle: 'Beginn des Empfangs',
+    heroRsvpScroll: 'Zusage senden',
+    heroDiscoverMore: 'Mehr entdecken',
+    rsvpTitle: 'Zusage senden',
+    rsvpDesc: 'Bitte füllt das untenstehende Formular aus, damit wir wissen, ob ihr dabei seid und jedes Detail bestmöglich planen können.',
+    rsvpContactIntro: 'Oder ihr könnt uns auch hier anrufen oder eine Nachricht schreiben:',
+    giftsTitleHtml: 'Eine kleine Notiz <span class="whitespace-nowrap">zu Geschenken</span>',
+    giftsLead1: 'Das schönste Geschenk, das ihr uns machen könnt, ist zweifellos, diesen besonderen Tag mit uns zu teilen.',
+    giftsLead2: 'Wenn ihr uns dennoch etwas schenken möchtet, findet ihr hier zwei Ideen für unsere nächsten Schritte.',
+    giftHomeTitle: 'Der Beginn unseres gemeinsamen\u00a0Lebens',
+    giftHomeSubtitle: 'Zuhause & Alltag',
+    giftHomeDescHtml: 'Nach der Hochzeit ziehen wir ins schöne <strong>Turin</strong>. Die Ausgaben werden groß sein und jede Unterstützung wird mit unendlicher Dankbarkeit angenommen! ❤️',
+    fieldOwner: 'Kontoinhaber',
+    fieldIban: 'IBAN',
+    giftVietnamTitle: 'Vietnam wartet auf uns!',
+    giftVietnamSubtitle: 'Flitterwochen',
+    giftVietnamDesc: 'Wenn ihr genauso reiselustig seid wie wir und zu unserer magischen Hochzeitsreise nach Vietnam beitragen möchtet, könnt ihr eine Überweisung in eurem Namen direkt an das Reisebüro senden!',
+    fieldPhone: 'Telefon / Kontakt',
+    fieldReference: 'Verwendungszweck',
+    giftVietnamReference: 'Miraxh e Maria [Ihr Name]',
+    staysTitle: 'Übernachtungsmöglichkeiten',
+    scrollLeftAria: 'Nach links scrollen',
+    scrollRightAria: 'Nach rechts scrollen',
+    footerCouple: 'Maria & Miraxh',
+    footerMeta: '01. Mai 2027 · Tolentino (MC)',
+    footerNote: 'Wir können es kaum erwarten, mit euch zu feiern!',
+    parkingTitle: 'Parkmöglichkeiten',
+    parkingSubtitle: 'In der Nähe der Chiesa di San Francesco (Piazza Nicolò Mauruzi)',
+    parkingCloseAria: 'Schließen',
+    parkingNoteHtml: '<strong class="font-medium">Hinweis:</strong> Der 1. Mai ist in Italien ein Feiertag, daher ist das Parken (auch in den blauen Zonen) kostenlos!',
+    mapOpenMaps: 'In Google Maps öffnen',
+    mapRecenter: 'Zentrieren',
+    mapRecenterAria: 'Karte zentrieren',
+    calTitle: 'Hochzeit von Maria & Miraxh',
+    types: {
+      'Casa vacanze': 'Ferienhaus',
+      'Agriturismo': 'Bauernhof',
+      'B&B': 'B&B',
+      'Hotel': 'Hotel',
+      'Ostello': 'Hostel'
+    },
+    parkingDistances: [
+      'Direkt vor der Kirche (~50 m · 1 Min. zu Fuß)',
+      '~140 m · 2 Min. zu Fuß',
+      '~170 m · 2 Min. zu Fuß',
+      '~250 m · 3 Min. zu Fuß',
+      '~260 m · 3 Min. zu Fuß',
+      '~300 m · 4 Min. zu Fuß',
+      '~450 m · 5 Min. zu Fuß',
+      '~500 m · 6 Min. zu Fuß'
+    ]
+  }
+};
+
+function t(key) {
+  return (translations[currentLang] && translations[currentLang][key]) || translations.it[key] || key;
+}
+
+const LANG_FLAGS = {
+  it: '<svg class="w-5 h-3.5 rounded-[2px] ring-1 ring-black/10 shrink-0" viewBox="0 0 3 2"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#CE2B37"/></svg>',
+  en: '<svg class="w-5 h-3.5 rounded-[2px] ring-1 ring-black/10 shrink-0" viewBox="0 0 60 30" overflow="hidden"><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="2.4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg>',
+  sq: '<svg class="w-5 h-3.5 rounded-[2px] ring-1 ring-black/10 shrink-0" viewBox="0 0 100 70"><rect width="100" height="70" fill="#E41E20"/><path d="M50 22 L47 18 L43 16 L40 18 L43 20 L46 22 L44 26 L36 21 L26 20 L29 24 L25 26 L30 28 L27 31 L33 32 L30 35 L37 35 L43 32 L45 38 L40 46 L37 49 L41 49 L44 45 L46 47 L45 55 L48 53 L50 58 L52 53 L55 55 L54 47 L56 45 L59 49 L63 49 L60 46 L55 38 L57 32 L63 35 L70 35 L67 32 L73 31 L70 28 L75 26 L71 24 L74 20 L64 21 L56 26 L54 22 L57 20 L60 18 L57 16 L53 18 Z" fill="#111"/></svg>',
+  de: '<svg class="w-5 h-3.5 rounded-[2px] ring-1 ring-black/10 shrink-0" viewBox="0 0 3 2"><rect width="3" height="0.67" fill="#111"/><rect y="0.67" width="3" height="0.67" fill="#DD0000"/><rect y="1.33" width="3" height="0.67" fill="#FFCE00"/></svg>'
+};
+
+function toggleLangMenu(btn, event) {
+  if (event) event.stopPropagation();
+  const switcher = btn.closest('.lang-switcher');
+  if (!switcher) return;
+  const menu = switcher.querySelector('.lang-menu');
+  if (!menu) return;
+  const isHidden = menu.classList.contains('hidden');
+  closeLangMenu();
+  if (isHidden) {
+    menu.classList.remove('hidden');
+    btn.setAttribute('aria-expanded', 'true');
+  }
+}
+
+function closeLangMenu() {
+  document.querySelectorAll('.lang-menu').forEach(menu => menu.classList.add('hidden'));
+  document.querySelectorAll('.lang-btn').forEach(btn => btn.setAttribute('aria-expanded', 'false'));
+}
+
+function setLanguage(lang, persist = true) {
+  if (!translations[lang]) return;
+  currentLang = lang;
+  if (persist) localStorage.setItem('wedding_lang', lang);
+  document.documentElement.lang = lang;
+  document.title = t('pageTitle');
+
+  document.querySelectorAll('.lang-current-flag').forEach(el => {
+    el.innerHTML = LANG_FLAGS[lang] || LANG_FLAGS.it;
+  });
+  document.querySelectorAll('.lang-current-code').forEach(el => {
+    el.textContent = lang.toUpperCase();
+  });
+
+  document.querySelectorAll('[data-lang-option]').forEach(opt => {
+    const active = opt.getAttribute('data-lang-option') === lang;
+    opt.classList.toggle('font-semibold', active);
+    opt.classList.toggle('text-[#445332]', active);
+    opt.classList.toggle('bg-[#445332]/10', active);
+  });
+
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    el.textContent = t(el.getAttribute('data-i18n'));
+  });
+
+  document.querySelectorAll('[data-i18n-html]').forEach(el => {
+    el.innerHTML = t(el.getAttribute('data-i18n-html'));
+  });
+
+  document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+    el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria')));
+  });
+
+  renderCarousel();
+  renderParkingList();
+  refreshMapTranslations();
+  closeLangMenu();
+}
+
+function refreshMapTranslations() {
+  if (typeof venueMarkers !== 'undefined') {
+    venueMarkers.forEach(({ marker, venue }) => {
+      marker.setPopupContent(buildVenuePopup(venue));
+    });
+  }
+  if (typeof accommodationMarkers !== 'undefined') {
+    accommodationMarkers.forEach((marker, idx) => {
+      if (accommodations[idx]) {
+        marker.setPopupContent(buildAccommodationPopup(accommodations[idx]));
+      }
+    });
+  }
+  const recenterBtn = document.querySelector('.leaflet-recenter-btn');
+  if (recenterBtn) {
+    recenterBtn.title = t('mapRecenterAria');
+    recenterBtn.setAttribute('aria-label', t('mapRecenterAria'));
+    const labelSpan = recenterBtn.querySelector('span');
+    if (labelSpan) labelSpan.textContent = t('mapRecenter');
+  }
+}
+
+document.addEventListener('click', event => {
+  if (!event.target.closest('.lang-switcher')) {
+    closeLangMenu();
+  }
+});
+
 function addToCalendarAuto() {
   const ua = navigator.userAgent;
   const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -10,7 +402,11 @@ function addToCalendarAuto() {
       window.location.href = 'matrimonio-maria-miraxh.ics';
     }
   } else {
-    const googleUrl = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Matrimonio+Maria+e+Miraxh&dates=20270501T091500Z/20270501T213000Z&location=Chiesa+di+San+Francesco%2C+Piazza+Nicol%C3%B2+Mauruzi%2C+Tolentino+(MC)&details=11%3A15+-+Celebrazione+del+matrimonio%0AChiesa+di+San+Francesco%2C+Piazza+Nicol%C3%B2+Mauruzi%2C+Tolentino+(MC)%0A%0A13%3A00+-+Inizio+ricevimento%0ACasolare+dei+segreti%2C+Contrada+San+Lorenzo%2C+28%2C+Treia+(MC)';
+    const title = encodeURIComponent(t('calTitle'));
+    const details = encodeURIComponent(
+      `11:15 - ${t('ceremonyTitle')}\nChiesa di San Francesco, Piazza Nicolò Mauruzi, Tolentino (MC)\n\n13:00 - ${t('receptionTitle')}\nCasolare dei segreti, Contrada San Lorenzo, 28, Treia (MC)`
+    );
+    const googleUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=20270501T091500Z/20270501T213000Z&location=Chiesa+di+San+Francesco%2C+Piazza+Nicol%C3%B2+Mauruzi%2C+Tolentino+(MC)&details=${details}`;
     window.open(googleUrl, '_blank', 'noopener,noreferrer');
   }
 }
@@ -27,30 +423,52 @@ function buildWeddingIcs() {
     'DTSTAMP:20261204T100000Z',
     'DTSTART:20270501T091500Z',
     'DTEND:20270501T213000Z',
-    'SUMMARY:Matrimonio Maria e Miraxh',
-    'DESCRIPTION:11:15 - Celebrazione del matrimonio\\nChiesa di San Francesco\\, Piazza Nicolò Mauruzi\\, Tolentino (MC)\\n\\n13:00 - Inizio ricevimento\\nCasolare dei segreti\\, Contrada San Lorenzo\\, 28\\, Treia (MC)',
+    `SUMMARY:${t('calTitle')}`,
+    `DESCRIPTION:11:15 - ${t('ceremonyTitle')}\\nChiesa di San Francesco\\, Piazza Nicolò Mauruzi\\, Tolentino (MC)\\n\\n13:00 - ${t('receptionTitle')}\\nCasolare dei segreti\\, Contrada San Lorenzo\\, 28\\, Treia (MC)`,
     'LOCATION:Chiesa di San Francesco\\, Piazza Nicolò Mauruzi\\, Tolentino (MC)',
     'END:VEVENT',
     'END:VCALENDAR'
   ].join('\r\n');
 }
 
-function copyIBAN() {
-  const ibanText = document.getElementById('iban-text').innerText.trim();
-  navigator.clipboard.writeText(ibanText).then(() => {
-    const feedback = document.getElementById('copy-feedback');
-    const copyText = document.getElementById('copy-text');
+function copyField(btn, value) {
+  const onSuccess = () => {
+    const copyIcon = btn.querySelector('.copy-icon');
+    const copiedIcon = btn.querySelector('.copied-icon');
+    if (copyIcon) copyIcon.classList.add('hidden');
+    if (copiedIcon) copiedIcon.classList.remove('hidden');
+    btn.classList.add('border-[#445332]', 'bg-[#FCF4E1]');
 
-    copyText.innerText = 'Copiato!';
-    feedback.classList.remove('opacity-0');
+    clearTimeout(btn._copyTimer);
+    btn._copyTimer = setTimeout(() => {
+      if (copyIcon) copyIcon.classList.remove('hidden');
+      if (copiedIcon) copiedIcon.classList.add('hidden');
+      btn.classList.remove('border-[#445332]', 'bg-[#FCF4E1]');
+    }, 2000);
+  };
 
-    setTimeout(() => {
-      copyText.innerText = 'Copia Iban';
-      feedback.classList.add('opacity-0');
-    }, 2500);
-  }).catch(() => {
-    alert('IBAN: ' + ibanText);
-  });
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(value).then(onSuccess).catch(() => fallbackCopy(value, onSuccess));
+  } else {
+    fallbackCopy(value, onSuccess);
+  }
+}
+
+function fallbackCopy(value, onSuccess) {
+  const ta = document.createElement('textarea');
+  ta.value = value;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand('copy');
+    onSuccess();
+  } catch (_) {
+    alert(value);
+  } finally {
+    document.body.removeChild(ta);
+  }
 }
 
 const weddingVenues = [
@@ -183,6 +601,7 @@ const accommodations = [
 let mapInstance = null;
 let initialBounds = null;
 const accommodationMarkers = [];
+const venueMarkers = [];
 
 function createPinIcon(isVenue) {
   const color = isVenue ? '#C46630' : '#445332';
@@ -239,7 +658,7 @@ function buildAccommodationPopup(item) {
       </div>
       <div class="p-4">
         <div class="mb-2.5">
-          <span class="text-[15px] font-medium text-[#445332] border border-[#445332]/30 rounded-md px-2.5 py-0.5 inline-block">${item.type}</span>
+          <span class="text-[15px] font-medium text-[#445332] border border-[#445332]/30 rounded-md px-2.5 py-0.5 inline-block">${t('types')[item.type] || item.type}</span>
         </div>
         <h3 class="font-serif text-xl text-[#445332] font-medium leading-snug mb-1.5">${item.name}</h3>
         <p class="text-[15px] text-gray-600 font-light leading-snug mb-3">${item.address}</p>
@@ -250,13 +669,14 @@ function buildAccommodationPopup(item) {
 }
 
 function buildVenuePopup(venue) {
+  const subtitle = venue.subtitle.includes('Celebrazione') ? t('ceremonyTitle') : t('receptionTitle');
   return `
     <div class="p-4 font-sans">
-      <span class="text-[15px] font-medium text-[#C46630] border border-[#C46630]/30 rounded-md px-2.5 py-0.5 inline-block mb-2">${venue.subtitle}</span>
+      <span class="text-[15px] font-medium text-[#C46630] border border-[#C46630]/30 rounded-md px-2.5 py-0.5 inline-block mb-2">${subtitle}</span>
       <h3 class="font-serif text-xl text-[#445332] font-medium leading-snug mb-3">${venue.name}</h3>
       <a href="${venue.url}" target="_blank" rel="noopener noreferrer"
          class="w-full text-center bg-[#445332] hover:bg-[#354127] text-white border border-[#445332] font-sans font-medium tracking-wide rounded-lg text-sm py-2.5 sm:py-2 px-3 transition flex items-center justify-center space-x-1.5">
-        <span class="text-white">Apri su Google Maps</span>
+        <span class="text-white">${t('mapOpenMaps')}</span>
       </a>
     </div>
   `;
@@ -274,7 +694,7 @@ function renderCarousel() {
         </div>
         <div class="p-5 pb-0">
           <div class="mb-3">
-            <span class="text-[15px] font-medium text-[#445332] border border-[#445332]/30 rounded-md px-2.5 py-0.5 inline-block">${item.type}</span>
+            <span class="text-[15px] font-medium text-[#445332] border border-[#445332]/30 rounded-md px-2.5 py-0.5 inline-block">${t('types')[item.type] || item.type}</span>
           </div>
           <h3 class="font-serif text-2xl text-[#445332] font-medium mb-1.5 group-hover:text-gold-dark transition">${item.name}</h3>
           <p class="text-[15px] text-gray-600 font-light leading-snug mb-4">${item.address}</p>
@@ -315,13 +735,13 @@ function addRecenterControl() {
     onAdd: function () {
       const btn = L.DomUtil.create('button', 'leaflet-recenter-btn');
       btn.type = 'button';
-      btn.title = 'Centra mappa';
-      btn.setAttribute('aria-label', 'Centra mappa');
+      btn.title = t('mapRecenterAria');
+      btn.setAttribute('aria-label', t('mapRecenterAria'));
       btn.innerHTML = `
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8a4 4 0 100 8 4 4 0 000-8zm0-5v3m0 12v3m9-9h-3M6 12H3"/>
         </svg>
-        <span>Centra</span>
+        <span>${t('mapRecenter')}</span>
       `;
       L.DomEvent.disableClickPropagation(btn);
       L.DomEvent.on(btn, 'click', resetMapView);
@@ -352,9 +772,10 @@ function initAccommodationsMap() {
   // Church & venue pins (distinct terracotta pin)
   const venueIcon = createPinIcon(true);
   weddingVenues.forEach(venue => {
-    L.marker([venue.lat, venue.lng], { icon: venueIcon, zIndexOffset: 500 })
+    const marker = L.marker([venue.lat, venue.lng], { icon: venueIcon, zIndexOffset: 500 })
       .bindPopup(buildVenuePopup(venue))
       .addTo(mapInstance);
+    venueMarkers.push({ marker, venue });
     bounds.push([venue.lat, venue.lng]);
   });
 
@@ -450,11 +871,11 @@ function renderParkingList() {
   const listEl = document.getElementById('parking-list');
   if (!listEl) return;
 
-  listEl.innerHTML = churchParkings.map(parking => `
+  listEl.innerHTML = churchParkings.map((parking, idx) => `
     <div class="bg-[#F9F8F4] border border-[#445332]/15 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
       <div>
         <h4 class="font-serif text-lg text-[#445332] font-medium leading-snug">${parking.name}</h4>
-        <p class="text-[14px] text-gray-600 font-light mt-0.5">${parking.distance}</p>
+        <p class="text-[14px] text-gray-600 font-light mt-0.5">${(t('parkingDistances') && t('parkingDistances')[idx]) || parking.distance}</p>
       </div>
       <a href="${parking.mapsUrl}" target="_blank" rel="noopener noreferrer"
          class="inline-flex items-center justify-center bg-[#FFFFFF] hover:bg-[#F9F8F4] text-[#87442C] border border-[#87442C]/25 font-sans text-[13px] font-medium tracking-wide rounded-full px-4 py-3 sm:py-2 whitespace-nowrap transition shrink-0">
@@ -493,7 +914,7 @@ document.addEventListener('keydown', event => {
 });
 
 document.addEventListener('DOMContentLoaded', () => {
-  renderParkingList();
   initAccommodationsMap();
   initNavbarRsvpVisibility();
+  setLanguage(currentLang, false);
 });
