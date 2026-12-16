@@ -341,7 +341,7 @@ function applyNoOrphans(root = document) {
 
   elements.forEach(el => {
     if (el.closest('nav, button, a.whitespace-nowrap, .leaflet-control')) return;
-    if (el.querySelector('.whitespace-nowrap')) return;
+    if (el.matches('h1, .font-moontime, .whitespace-nowrap') || el.querySelector('.whitespace-nowrap')) return;
 
     const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
     let lastTextNode = null;

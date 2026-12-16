@@ -175,7 +175,7 @@
 }
 
 /* Prevent single-word typographic orphans across the site */
-h1, h2, h3, h4 {
+h2, h3, h4 {
   text-wrap: balance;
 }
 
