@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Maria & Miraxh//Hochzeit 2027//DE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:matrimonio-maria-miraxh-20270501@wedding
+DTSTAMP:20261204T100000Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
+SUMMARY:Hochzeit von Maria & Miraxh
+DESCRIPTION:11:15 - Trauung\nChiesa di San Francesco\, Piazza Nicolò Mauruzi\, Tolentino (MC)\n\n13:30 - Beginn des Empfangs\nCasolare dei segreti\, Contrada San Lorenzo\, 28\, Treia (MC)
+LOCATION:Chiesa di San Francesco\, Piazza Nicolò Mauruzi\, Tolentino (MC)
+END:VEVENT
+END:VCALENDAR

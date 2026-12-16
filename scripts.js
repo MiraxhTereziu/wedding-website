@@ -72,6 +72,7 @@ const translations = {
     parkingCloseAria: 'Chiudi',
     parkingNoteHtml: '<strong class="font-medium">Nota:</strong> il 1° maggio è festivo, quindi i parcheggi (incluse le strisce blu) non si pagano!',
     mapOpenMaps: 'Apri su Google Maps',
+    website: 'Sito web',
     mapRecenter: 'Centra',
     mapRecenterAria: 'Centra mappa',
     calTitle: 'Matrimonio Maria e Miraxh',
@@ -86,11 +87,8 @@ const translations = {
       'Davanti alla chiesa (~50 m · 1 min a piedi)',
       '~140 m · 2 min a piedi',
       '~170 m · 2 min a piedi',
-      '~250 m · 3 min a piedi',
-      '~260 m · 3 min a piedi',
-      '~300 m · 4 min a piedi',
-      '~450 m · 5 min a piedi',
-      '~500 m · 6 min a piedi'
+      '~250 m · 3 min a piedi · Ascensore diretto fino in prossimità della chiesa · Molto probabile trovare posto',
+      '~300 m · 4 min a piedi'
     ]
   },
   en: {
@@ -138,6 +136,7 @@ const translations = {
     parkingCloseAria: 'Close',
     parkingNoteHtml: '<strong class="font-medium">Note:</strong> May 1st is a public holiday in Italy, so street parking (including blue zones) is free!',
     mapOpenMaps: 'Open in Google Maps',
+    website: 'Website',
     mapRecenter: 'Center',
     mapRecenterAria: 'Center map',
     calTitle: 'Maria & Miraxh Wedding',
@@ -152,11 +151,8 @@ const translations = {
       'In front of the church (~50 m · 1 min walk)',
       '~140 m · 2 min walk',
       '~170 m · 2 min walk',
-      '~250 m · 3 min walk',
-      '~260 m · 3 min walk',
-      '~300 m · 4 min walk',
-      '~450 m · 5 min walk',
-      '~500 m · 6 min walk'
+      '~250 m · 3 min walk · Elevator available up to near the church · Very likely to find a spot',
+      '~300 m · 4 min walk'
     ]
   },
   sq: {
@@ -204,6 +200,7 @@ const translations = {
     parkingCloseAria: 'Mbyll',
     parkingNoteHtml: '<strong class="font-medium">Shënim:</strong> 1 Maji është ditë feste zyrtare, ndaj parkimet (përfshirë vijat blu) janë falas!',
     mapOpenMaps: 'Hap në Google Maps',
+    website: 'Faqja zyrtare',
     mapRecenter: 'Qendërzo',
     mapRecenterAria: 'Qendërzo hartën',
     calTitle: 'Dasma e Maria dhe Miraxh',
@@ -218,11 +215,8 @@ const translations = {
       'Përballë kishës (~50 m · 1 min në këmbë)',
       '~140 m · 2 min në këmbë',
       '~170 m · 2 min në këmbë',
-      '~250 m · 3 min në këmbë',
-      '~260 m · 3 min në këmbë',
-      '~300 m · 4 min në këmbë',
-      '~450 m · 5 min në këmbë',
-      '~500 m · 6 min në këmbë'
+      '~250 m · 3 min në këmbë · Ka ashensor direkt pranë kishës · Shumë e mundshme të gjeni vend',
+      '~300 m · 4 min në këmbë'
     ]
   },
   de: {
@@ -270,6 +264,7 @@ const translations = {
     parkingCloseAria: 'Schließen',
     parkingNoteHtml: '<strong class="font-medium">Hinweis:</strong> Der 1. Mai ist in Italien ein Feiertag, daher ist das Parken (auch in den blauen Zonen) kostenlos!',
     mapOpenMaps: 'In Google Maps öffnen',
+    website: 'Website',
     mapRecenter: 'Zentrieren',
     mapRecenterAria: 'Karte zentrieren',
     calTitle: 'Hochzeit von Maria & Miraxh',
@@ -284,11 +279,8 @@ const translations = {
       'Direkt vor der Kirche (~50 m · 1 Min. zu Fuß)',
       '~140 m · 2 Min. zu Fuß',
       '~170 m · 2 Min. zu Fuß',
-      '~250 m · 3 Min. zu Fuß',
-      '~260 m · 3 Min. zu Fuß',
-      '~300 m · 4 Min. zu Fuß',
-      '~450 m · 5 Min. zu Fuß',
-      '~500 m · 6 Min. zu Fuß'
+      '~250 m · 3 Min. zu Fuß · Aufzug direkt bis in die Nähe der Kirche · Sehr gute Chancen auf einen freien Platz',
+      '~300 m · 4 Min. zu Fuß'
     ]
   }
 };
@@ -298,10 +290,10 @@ function t(key) {
 }
 
 const LANG_FLAGS = {
-  it: '<svg class="w-5 h-3.5 rounded-[2px] ring-1 ring-black/10 shrink-0" viewBox="0 0 3 2"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#CE2B37"/></svg>',
-  en: '<svg class="w-5 h-3.5 rounded-[2px] ring-1 ring-black/10 shrink-0" viewBox="0 0 60 30" overflow="hidden"><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="2.4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg>',
-  sq: '<svg class="w-5 h-3.5 rounded-[2px] ring-1 ring-black/10 shrink-0" viewBox="0 0 100 70"><rect width="100" height="70" fill="#E41E20"/><path d="M50 22 L47 18 L43 16 L40 18 L43 20 L46 22 L44 26 L36 21 L26 20 L29 24 L25 26 L30 28 L27 31 L33 32 L30 35 L37 35 L43 32 L45 38 L40 46 L37 49 L41 49 L44 45 L46 47 L45 55 L48 53 L50 58 L52 53 L55 55 L54 47 L56 45 L59 49 L63 49 L60 46 L55 38 L57 32 L63 35 L70 35 L67 32 L73 31 L70 28 L75 26 L71 24 L74 20 L64 21 L56 26 L54 22 L57 20 L60 18 L57 16 L53 18 Z" fill="#111"/></svg>',
-  de: '<svg class="w-5 h-3.5 rounded-[2px] ring-1 ring-black/10 shrink-0" viewBox="0 0 3 2"><rect width="3" height="0.67" fill="#111"/><rect y="0.67" width="3" height="0.67" fill="#DD0000"/><rect y="1.33" width="3" height="0.67" fill="#FFCE00"/></svg>'
+  it: '<img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ee-1f1f9.svg" alt="🇮🇹" class="w-5 h-5 shrink-0">',
+  en: '<img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ec-1f1e7.svg" alt="🇬🇧" class="w-5 h-5 shrink-0">',
+  sq: '<img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e6-1f1f1.svg" alt="🇦🇱" class="w-5 h-5 shrink-0">',
+  de: '<img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e9-1f1ea.svg" alt="🇩🇪" class="w-5 h-5 shrink-0">'
 };
 
 function toggleLangMenu(btn, event) {
@@ -323,12 +315,77 @@ function closeLangMenu() {
   document.querySelectorAll('.lang-btn').forEach(btn => btn.setAttribute('aria-expanded', 'false'));
 }
 
+const RSVP_FORMS = {
+  it: 'https://docs.google.com/forms/d/e/1FAIpQLSeaUB37FKRu5Th42TmaEe10EbRonU7JoNh-Xzq5zdwxK5GIBA/viewform?embedded=true',
+  en: 'https://docs.google.com/forms/d/e/1FAIpQLSdFuMUrbO81ing3eFU1fnLnhdjZb8bAXnWRW5c6AjQ7JJw0gQ/viewform?embedded=true',
+  sq: 'https://docs.google.com/forms/d/e/1FAIpQLSft58vf_eYIXl-o_hrLUo2VuOqU3A1MXvhjVAVSUMmUTbzoug/viewform?embedded=true',
+  de: 'https://docs.google.com/forms/d/e/1FAIpQLSeWsUl7yxZx2xOqbbWA84Yxqm-8orHlzVRcIyRFdaiwTprjDQ/viewform?embedded=true'
+};
+
+function preventOrphansInString(text) {
+  const trimmed = text.replace(/\s+$/, '');
+  const trailing = text.slice(trimmed.length);
+  const words = trimmed.split(/ +/);
+  if (words.length < 3) return text;
+  const lastTwo = words[words.length - 2] + ' ' + words[words.length - 1];
+  if (lastTwo.length > 24) return text;
+  words[words.length - 2] = words[words.length - 2] + '\u00A0' + words.pop();
+  return words.join(' ') + trailing;
+}
+
+function applyNoOrphans(root = document) {
+  const selectors = 'h1, h2, h3, h4, p, [data-i18n], [data-i18n-html]';
+  const elements = root === document
+    ? document.querySelectorAll(selectors)
+    : (root.matches && root.matches(selectors) ? [root] : []);
+
+  elements.forEach(el => {
+    if (el.closest('nav, button, a.whitespace-nowrap, .leaflet-control')) return;
+    if (el.querySelector('.whitespace-nowrap')) return;
+
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+    let lastTextNode = null;
+    let node;
+    while ((node = walker.nextNode())) {
+      if (node.nodeValue && node.nodeValue.trim().length > 0) {
+        lastTextNode = node;
+      }
+    }
+    if (!lastTextNode) return;
+
+    // Normalize any previously added NBSP at the final boundary before re-applying
+    const normalized = lastTextNode.nodeValue.replace(/\u00A0([^\s\u00A0]+)$/, ' $1');
+    // For multi-node elements, check total visible word count of the element
+    const totalWords = (el.textContent || '').trim().split(/\s+/).length;
+    if (totalWords < 3) return;
+
+    const idx = normalized.lastIndexOf(' ');
+    if (idx > 0) {
+      const lastWord = normalized.slice(idx + 1).trim();
+      const before = normalized.slice(0, idx);
+      const prevSpace = before.lastIndexOf(' ');
+      const prevWord = prevSpace >= 0 ? before.slice(prevSpace + 1) : before.trim();
+      if ((prevWord.length + 1 + lastWord.length) <= 24) {
+        lastTextNode.nodeValue = before + '\u00A0' + normalized.slice(idx + 1);
+      }
+    }
+  });
+}
+
 function setLanguage(lang, persist = true) {
   if (!translations[lang]) return;
   currentLang = lang;
   if (persist) localStorage.setItem('wedding_lang', lang);
   document.documentElement.lang = lang;
   document.title = t('pageTitle');
+
+  const rsvpIframe = document.getElementById('rsvp-form-iframe');
+  if (rsvpIframe) {
+    const formUrl = RSVP_FORMS[lang] || RSVP_FORMS.en;
+    if (rsvpIframe.getAttribute('src') !== formUrl) {
+      rsvpIframe.setAttribute('src', formUrl);
+    }
+  }
 
   document.querySelectorAll('.lang-current-flag').forEach(el => {
     el.innerHTML = LANG_FLAGS[lang] || LANG_FLAGS.it;
@@ -356,6 +413,7 @@ function setLanguage(lang, persist = true) {
     el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria')));
   });
 
+  applyNoOrphans(document);
   renderCarousel();
   renderParkingList();
   refreshMapTranslations();
@@ -390,6 +448,13 @@ document.addEventListener('click', event => {
   }
 });
 
+const ICS_FILES = {
+  it: 'matrimonio-maria-miraxh.ics',
+  en: 'wedding-maria-miraxh-en.ics',
+  sq: 'dasma-maria-miraxh-sq.ics',
+  de: 'hochzeit-maria-miraxh-de.ics'
+};
+
 function addToCalendarAuto() {
   const ua = navigator.userAgent;
   const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -399,14 +464,14 @@ function addToCalendarAuto() {
       const blob = new Blob([buildWeddingIcs()], { type: 'text/calendar;charset=utf-8' });
       window.location.href = URL.createObjectURL(blob);
     } else {
-      window.location.href = 'matrimonio-maria-miraxh.ics';
+      window.location.href = ICS_FILES[currentLang] || ICS_FILES.it;
     }
   } else {
     const title = encodeURIComponent(t('calTitle'));
     const details = encodeURIComponent(
-      `11:15 - ${t('ceremonyTitle')}\nChiesa di San Francesco, Piazza Nicolò Mauruzi, Tolentino (MC)\n\n13:00 - ${t('receptionTitle')}\nCasolare dei segreti, Contrada San Lorenzo, 28, Treia (MC)`
+      `11:15 - ${t('ceremonyTitle')}\nChiesa di San Francesco, Piazza Nicolò Mauruzi, Tolentino (MC)\n\n13:30 - ${t('receptionTitle')}\nCasolare dei segreti, Contrada San Lorenzo, 28, Treia (MC)`
     );
-    const googleUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=20270501T091500Z/20270501T213000Z&location=Chiesa+di+San+Francesco%2C+Piazza+Nicol%C3%B2+Mauruzi%2C+Tolentino+(MC)&details=${details}`;
+    const googleUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=20270501/20270502&location=Chiesa+di+San+Francesco%2C+Piazza+Nicol%C3%B2+Mauruzi%2C+Tolentino+(MC)&details=${details}`;
     window.open(googleUrl, '_blank', 'noopener,noreferrer');
   }
 }
@@ -421,10 +486,10 @@ function buildWeddingIcs() {
     'BEGIN:VEVENT',
     'UID:matrimonio-maria-miraxh-20270501@wedding',
     'DTSTAMP:20261204T100000Z',
-    'DTSTART:20270501T091500Z',
-    'DTEND:20270501T213000Z',
+    'DTSTART;VALUE=DATE:20270501',
+    'DTEND;VALUE=DATE:20270502',
     `SUMMARY:${t('calTitle')}`,
-    `DESCRIPTION:11:15 - ${t('ceremonyTitle')}\\nChiesa di San Francesco\\, Piazza Nicolò Mauruzi\\, Tolentino (MC)\\n\\n13:00 - ${t('receptionTitle')}\\nCasolare dei segreti\\, Contrada San Lorenzo\\, 28\\, Treia (MC)`,
+    `DESCRIPTION:11:15 - ${t('ceremonyTitle')}\\nChiesa di San Francesco\\, Piazza Nicolò Mauruzi\\, Tolentino (MC)\\n\\n13:30 - ${t('receptionTitle')}\\nCasolare dei segreti\\, Contrada San Lorenzo\\, 28\\, Treia (MC)`,
     'LOCATION:Chiesa di San Francesco\\, Piazza Nicolò Mauruzi\\, Tolentino (MC)',
     'END:VEVENT',
     'END:VCALENDAR'
@@ -510,6 +575,7 @@ const accommodations = [
     lat: 43.19146,
     lng: 13.27949,
     image: 'images/alloggi/pascucci.jpg',
+    websiteUrl: 'https://www.agriturismopascucci.it/',
     mapsUrl: 'https://maps.google.com/?q=Agriturismo+Pascucci+Contrada+Pianibianchi+54%2FA+Tolentino+MC',
     bookingUrl: 'https://www.booking.com/hotel/it/agriturismo-pascucci.it.html'
   },
@@ -522,6 +588,7 @@ const accommodations = [
     lat: 43.20500,
     lng: 13.28250,
     image: 'images/alloggi/oltremodo.jpg',
+    websiteUrl: 'https://www.stayoltremodo.it/',
     mapsUrl: 'https://maps.google.com/?q=Oltremodo+B%26B+Contrada+Pianibianchi+11+Tolentino+MC',
     bookingUrl: 'https://www.booking.com/hotel/it/oltremodo-bed-and-breakfast.it.html'
   },
@@ -534,6 +601,7 @@ const accommodations = [
     lat: 43.21014,
     lng: 13.28480,
     image: 'images/alloggi/angelina.jpg',
+    websiteUrl: 'https://www.angelina.it/',
     mapsUrl: 'https://maps.google.com/?q=Angelina+Urban+Lodge+Via+della+Pace+36+Tolentino+MC',
     bookingUrl: 'https://www.booking.com/hotel/it/angelina-urban-lodge.it.html'
   },
@@ -546,6 +614,7 @@ const accommodations = [
     lat: 43.29188,
     lng: 13.31215,
     image: 'images/alloggi/roccolo.jpg',
+    websiteUrl: 'https://www.roccolocasale.it/',
     mapsUrl: 'https://maps.google.com/?q=Il+Roccolo+Di+Valcerasa+Contrada+Valcerasa+60+Treia+MC',
     bookingUrl: 'https://www.booking.com/hotel/it/il-roccolo-di-valcerasa.it.html'
   },
@@ -570,6 +639,7 @@ const accommodations = [
     lat: 43.31704,
     lng: 13.28254,
     image: 'images/alloggi/villino.jpg',
+    websiteUrl: 'https://www.ilvillinoristorante.it/',
     mapsUrl: 'https://maps.google.com/?q=Il+Villino+Contrada+San+Carlo+29+Treia+MC'
   },
   {
@@ -581,6 +651,7 @@ const accommodations = [
     lat: 43.31625,
     lng: 13.24490,
     image: 'images/alloggi/oh-hostel.jpg',
+    websiteUrl: 'https://ohsanlorenzo.it/',
     mapsUrl: 'https://maps.app.goo.gl/a34h2AY92APjH2988',
     bookingUrl: 'https://www.booking.com/hotel/it/oh-outdoor-hostel-san-lorenzo.it.html'
   },
@@ -593,6 +664,7 @@ const accommodations = [
     lat: 43.21108,
     lng: 13.28653,
     image: 'images/alloggi/interno-marche.jpg',
+    websiteUrl: 'https://internomarche.it/',
     mapsUrl: 'https://maps.google.com/?q=Interno+Marche+Viale+Cesare+Battisti+15+Tolentino+MC',
     bookingUrl: 'https://www.booking.com/hotel/it/interno-marche-design-experience.it.html'
   }
@@ -626,21 +698,28 @@ function createPinIcon(isVenue) {
 function buildAccommodationActions(item, isPopup) {
   const sizeClass = isPopup ? 'text-[13px] py-2.5 sm:py-2 px-2.5' : 'text-sm py-3.5 sm:py-2.5 px-3';
   const links = [];
+  const primaryUrl = item.websiteUrl || item.bookingUrl;
+  const primaryLabel = item.websiteUrl ? t('website') : 'Booking';
 
-  if (item.bookingUrl) {
+  if (primaryUrl) {
     links.push(`
-      <a href="${item.bookingUrl}" target="_blank" rel="noopener noreferrer"
+      <a href="${primaryUrl}" target="_blank" rel="noopener noreferrer"
          class="w-full text-center bg-[#445332] hover:bg-[#354127] !text-white border border-[#445332] font-sans font-medium tracking-wide rounded-full transition flex items-center justify-center whitespace-nowrap ${sizeClass}">
-        <span class="text-white">Booking</span>
+        <span class="text-white">${primaryLabel}</span>
       </a>
     `);
   }
 
   if (item.mapsUrl) {
+    const isOnlyMaps = !primaryUrl;
+    const mapsClasses = isOnlyMaps
+      ? 'bg-[#445332] hover:bg-[#354127] !text-white border-[#445332]'
+      : 'bg-[#FFFFFF] hover:bg-[#F9F8F4] !text-[#87442C] border-[#87442C]/25';
+    const mapsTextClass = isOnlyMaps ? 'text-white' : 'text-[#87442C]';
     links.push(`
       <a href="${item.mapsUrl}" target="_blank" rel="noopener noreferrer"
-         class="w-full text-center bg-[#FFFFFF] hover:bg-[#F9F8F4] !text-[#87442C] border border-[#87442C]/25 font-sans font-medium tracking-wide rounded-full transition flex items-center justify-center whitespace-nowrap ${sizeClass}">
-        <span class="text-[#87442C]">Google Maps</span>
+         class="w-full text-center ${mapsClasses} border font-sans font-medium tracking-wide rounded-full transition flex items-center justify-center whitespace-nowrap ${sizeClass}">
+        <span class="${mapsTextClass}">Google Maps</span>
       </a>
     `);
   }
@@ -842,28 +921,13 @@ const churchParkings = [
   },
   {
     name: 'Parcheggio Viale Fabio Filzi',
-    distance: '~250 m · 3 min a piedi',
+    distance: '~250 m · 3 min a piedi · Ascensore diretto fino in prossimità della chiesa · Molto probabile trovare posto',
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=43.207729,13.282709'
-  },
-  {
-    name: 'Piazza San Vincenzo Maria Strambi',
-    distance: '~260 m · 3 min a piedi',
-    mapsUrl: 'https://goo.gl/maps/s9ReU6G2huKKxbPt5'
   },
   {
     name: 'Piazza dell\'Unità',
     distance: '~300 m · 4 min a piedi',
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=43.21164,13.28498'
-  },
-  {
-    name: 'Parcheggio Multipiano Foro Boario',
-    distance: '~450 m · 5 min a piedi',
-    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=43.207154,13.287396'
-  },
-  {
-    name: 'Parcheggio Area "Formaggino" (Via Flaminia)',
-    distance: '~500 m · 6 min a piedi',
-    mapsUrl: 'https://maps.app.goo.gl/Pn5vHJq4SHDjPwD76'
   }
 ];
 

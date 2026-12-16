@@ -142,3 +142,43 @@
 .carousel-scroll::-webkit-scrollbar-thumb:hover {
   background: #445332;
 }
+
+/* Auto-scrolling photo marquee */
+.photo-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 45s linear infinite;
+  will-change: transform;
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-marquee-track {
+    animation: none;
+  }
+}
+
+.gallery-polaroid {
+  background-color: #FFFDF9;
+  padding: 12px 12px 38px 12px;
+  border-radius: 3px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 12px 26px -6px rgba(0, 0, 0, 0.16), 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+/* Prevent single-word typographic orphans across the site */
+h1, h2, h3, h4 {
+  text-wrap: balance;
+}
+
+p, li, blockquote, figcaption {
+  text-wrap: pretty;
+}

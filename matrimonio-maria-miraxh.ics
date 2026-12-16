@@ -6,11 +6,11 @@ METHOD:PUBLISH
 BEGIN:VEVENT
 UID:matrimonio-maria-miraxh-20270501@wedding
 DTSTAMP:20261204T100000Z
-DTSTART:20270501T091500Z
-DTEND:20270501T213000Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
 SUMMARY:Matrimonio Maria e Miraxh
 DESCRIPTION:11:15 - Celebrazione del matrimonio\nChiesa di San Francesco\, P
- iazza Nicolò Mauruzi\, Tolentino (MC)\n\n13:00 - Inizio ricevimento\nCas
+ iazza Nicolò Mauruzi\, Tolentino (MC)\n\n13:30 - Inizio ricevimento\nCas
  olare dei segreti\, Contrada San Lorenzo\, 28\, Treia (MC)
 LOCATION:Chiesa di San Francesco\, Piazza Nicolò Mauruzi\, Tolentino (MC)
 END:VEVENT
