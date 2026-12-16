@@ -138,7 +138,7 @@
   </header>
 
   <!-- Hero -->
-  <section id="hero" class="hero-bg aurora-bg min-h-screen flex flex-col justify-between text-black pt-20
+  <section id="hero" class="hero-bg aurora-bg min-h-[100svh] flex flex-col justify-between text-black pt-20
     sm:pt-24 md:pt-28 pb-8 md:pb-12 px-6 sm:px-10 lg:px-16 relative overflow-hidden">
 
     <!-- Language Switcher (mobile: fixed non-floating at top-right of hero) -->
@@ -191,7 +191,7 @@
 
         <!-- Left: Identity -->
         <div
-          class="md:col-span-7 min-h-[calc(100dvh-5rem)] md:min-h-0 flex flex-col justify-between md:justify-center text-center md:text-left pt-4 pb-4 md:py-0">
+          class="md:col-span-7 min-w-0 min-h-[calc(100svh-5rem)] md:min-h-0 flex flex-col justify-between md:justify-center text-center md:text-left pt-4 pb-4 md:py-0">
           <div class="hidden md:block"></div>
 
           <div class="w-full space-y-5 sm:space-y-6 my-auto">
@@ -205,12 +205,10 @@
               <span class="font-serif text-2xl sm:text-3xl font-light leading-none select-none">M</span>
             </div>
 
-            <div class="w-full flex justify-center md:justify-start">
-              <h1
-                class="font-moontime text-[clamp(2.5rem,12vw,3.75rem)] sm:text-7xl md:text-8xl lg:text-9xl text-black leading-tight whitespace-nowrap text-center md:text-left">
-                Maria e Miraxh
-              </h1>
-            </div>
+            <h1
+              class="font-moontime text-[clamp(2.85rem,13vw,4.25rem)] sm:text-7xl md:text-8xl lg:text-9xl text-black leading-tight whitespace-nowrap w-full text-center md:text-left">
+              Maria e Miraxh
+            </h1>
 
             <p data-i18n="heroSubtitle"
               class="font-serif text-lg sm:text-xl md:text-2xl text-black/75 font-light leading-relaxed max-w-md mx-auto md:mx-0">
@@ -247,7 +245,7 @@
 
         <!-- Right: Programme -->
         <div id="hero-programme"
-          class="md:col-span-5 min-h-[calc(100dvh-5rem)] md:min-h-0 flex flex-col justify-between md:justify-center items-center md:items-start text-center md:text-left border-t border-black/15 md:border-t-0 md:border-l md:border-black/15 pt-16 pb-8 md:py-0 md:pl-10 lg:pl-14">
+          class="md:col-span-5 min-h-[calc(100svh-5rem)] md:min-h-0 flex flex-col justify-between md:justify-center items-center md:items-start text-center md:text-left border-t border-black/15 md:border-t-0 md:border-l md:border-black/15 pt-16 pb-8 md:py-0 md:pl-10 lg:pl-14">
           <div class="w-full space-y-8 my-auto">
 
             <div class="w-full space-y-1">
@@ -446,7 +444,7 @@
               class="w-full text-left bg-[#FCF4E1]/60 hover:bg-[#FCF4E1] rounded-xl p-3.5 border border-[#445332]/15 hover:border-[#445332]/35 transition flex items-center justify-between gap-3 group">
               <div class="min-w-0">
                 <span data-i18n="fieldIban" class="text-[15px] text-black/60 block">Iban</span>
-                <span class="text-[15px] font-medium text-black whitespace-nowrap">IT15C0366901600817886484712</span>
+                <span class="text-[13.5px] sm:text-[15px] font-medium text-black whitespace-nowrap">IT15C0366901600817886484712</span>
               </div>
               <i class="ph ph-copy copy-icon text-lg shrink-0 text-[#445332]/70 group-hover:text-[#445332] transition"
                 aria-hidden="true"></i>
@@ -493,7 +491,7 @@
               class="w-full text-left bg-[#FCF4E1]/60 hover:bg-[#FCF4E1] rounded-xl p-3.5 border border-[#445332]/15 hover:border-[#445332]/35 transition flex items-center justify-between gap-3 group">
               <div class="min-w-0">
                 <span data-i18n="fieldIban" class="text-[15px] text-black/60 block">Iban</span>
-                <span class="text-[15px] font-medium text-black whitespace-nowrap">IT90Y0538713406000004803715</span>
+                <span class="text-[13.5px] sm:text-[15px] font-medium text-black whitespace-nowrap">IT90Y0538713406000004803715</span>
               </div>
               <i class="ph ph-copy copy-icon text-lg shrink-0 text-[#445332]/70 group-hover:text-[#445332] transition"
                 aria-hidden="true"></i>

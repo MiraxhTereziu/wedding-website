@@ -6,6 +6,11 @@
   font-display: swap;
 }
 
+html {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
 .font-moontime {
   font-family: 'MoonTime', cursive !important;
 }
