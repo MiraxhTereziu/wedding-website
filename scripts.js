@@ -469,7 +469,7 @@ function addToCalendarAuto() {
   } else {
     const title = encodeURIComponent(t('calTitle'));
     const details = encodeURIComponent(
-      `11:15 - ${t('ceremonyTitle')}\nChiesa di San Francesco, Piazza Nicolò Mauruzi, Tolentino (MC)\n\n13:30 - ${t('receptionTitle')}\nCasolare dei segreti, Contrada San Lorenzo, 28, Treia (MC)`
+      `11:15 - ${t('ceremonyTitle')}\nChiesa di San Francesco, Piazza Nicolò Mauruzi, Tolentino (MC)\n\n13:30 - ${t('receptionTitle')}\nCasolare dei Segreti, Contrada San Lorenzo, 28, Treia (MC)`
     );
     const googleUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=20270501/20270502&location=Chiesa+di+San+Francesco%2C+Piazza+Nicol%C3%B2+Mauruzi%2C+Tolentino+(MC)&details=${details}`;
     window.open(googleUrl, '_blank', 'noopener,noreferrer');
@@ -489,7 +489,7 @@ function buildWeddingIcs() {
     'DTSTART;VALUE=DATE:20270501',
     'DTEND;VALUE=DATE:20270502',
     `SUMMARY:${t('calTitle')}`,
-    `DESCRIPTION:11:15 - ${t('ceremonyTitle')}\\nChiesa di San Francesco\\, Piazza Nicolò Mauruzi\\, Tolentino (MC)\\n\\n13:30 - ${t('receptionTitle')}\\nCasolare dei segreti\\, Contrada San Lorenzo\\, 28\\, Treia (MC)`,
+    `DESCRIPTION:11:15 - ${t('ceremonyTitle')}\\nChiesa di San Francesco\\, Piazza Nicolò Mauruzi\\, Tolentino (MC)\\n\\n13:30 - ${t('receptionTitle')}\\nCasolare dei Segreti\\, Contrada San Lorenzo\\, 28\\, Treia (MC)`,
     'LOCATION:Chiesa di San Francesco\\, Piazza Nicolò Mauruzi\\, Tolentino (MC)',
     'END:VEVENT',
     'END:VCALENDAR'
@@ -545,7 +545,7 @@ const weddingVenues = [
     url: 'https://maps.google.com/?q=Chiesa+di+San+Francesco+Piazza+Nicolo+Mauruzi+Tolentino+MC'
   },
   {
-    name: 'Casolare dei segreti',
+    name: 'Casolare dei Segreti',
     subtitle: 'Ricevimento · Ore 13:00',
     lat: 43.31558,
     lng: 13.25377,
